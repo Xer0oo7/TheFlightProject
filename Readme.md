@@ -19,5 +19,4 @@ The goal is to **assist Air Traffic Control (ATC)** and aviation monitoring dash
 
 ---
 
-## 📂 Folder Structure (Proposed)
 
