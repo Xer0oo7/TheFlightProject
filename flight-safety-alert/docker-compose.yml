@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: flight-safety-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: flight_db
+      MYSQL_USER: flightuser
+      MYSQL_PASSWORD: flightpass
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./infra/mysql-init.sql:/docker-entrypoint-initdb.d/init.sql
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+    networks:
+      - flight-network
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: flight-safety-api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: mysql://flightuser:flightpass@mysql:3306/flight_db
+      API_HOST: 0.0.0.0
+      API_PORT: 8000
+      LOG_LEVEL: INFO
+      MODEL_PATH: /app/src/models/artifacts/model.joblib
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+      - ./src/models/artifacts:/app/src/models/artifacts
+    networks:
+      - flight-network
+    command: uvicorn src.app.api:app --host 0.0.0.0 --port 8000 --reload
+
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: flight-safety-ui
+    ports:
+      - "8501:8501"
+    environment:
+      API_URL: http://api:8000
+    depends_on:
+      - api
+    volumes:
+      - ./src:/app/src
+    networks:
+      - flight-network
+    command: streamlit run src/web/ui.py --server.port=8501 --server.address=0.0.0.0
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  flight-network:
+    driver: bridge
