@@ -37,6 +37,19 @@ def great_circle_distance(lat1: float, lon1: float, lat2: float, lon2: float) ->
     return R * c
 
 
+def haversine_distance_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """
+    Great-circle distance in meters between two points.
+
+    Args:
+        lat1, lon1, lat2, lon2: coordinates in degrees
+
+    Returns:
+        Distance in meters
+    """
+    return great_circle_distance(lat1, lon1, lat2, lon2) * 1000.0
+
+
 def heading_difference(heading1: float, heading2: float) -> float:
     """
     Calculate smallest angle difference between two headings.
@@ -119,3 +132,77 @@ def is_converging(lat1: float, lon1: float, heading1: float,
     converging = heading_diff_1 < 45 and heading_diff_2 < 45
 
     return converging
+
+
+def project_position(lat: float, lon: float, speed_m_s: float, heading_deg: float, dt_seconds: float) -> tuple[float, float]:
+    """
+    Project a position forward by dt_seconds given speed and heading.
+
+    This uses a simple equirectangular approximation for small dt distances.
+
+    Args:
+        lat, lon: current position in degrees
+        speed_m_s: ground speed in m/s
+        heading_deg: track in degrees (0=N)
+        dt_seconds: seconds to project forward
+
+    Returns:
+        (lat2, lon2) projected coordinates in degrees
+    """
+    # Distance to travel in meters
+    d = max(0.0, float(speed_m_s or 0.0)) * max(0.0, float(dt_seconds or 0.0))
+
+    # Convert heading to radians, where 0 = north
+    theta = math.radians((90.0 - (heading_deg or 0.0)) % 360)
+
+    # Earth radius
+    R = 6371000.0
+
+    lat1 = math.radians(lat)
+    lon1 = math.radians(lon)
+
+    lat2 = math.asin(math.sin(lat1) * math.cos(d / R) + math.cos(lat1) * math.sin(d / R) * math.cos(theta))
+    lon2 = lon1 + math.atan2(math.sin(theta) * math.sin(d / R) * math.cos(lat1), math.cos(d / R) - math.sin(lat1) * math.sin(lat2))
+
+    return (math.degrees(lat2), math.degrees(lon2))
+
+
+def compute_tcpa(p1: tuple[float, float], v1: tuple[float, float], p2: tuple[float, float], v2: tuple[float, float]) -> tuple[float, float]:
+    """
+    Compute time to closest point of approach (TCPA) and distance at CPA.
+
+    Positions p1,p2 are (x,y) in meters in a local Euclidean approximation (e.g., convert lat/lon to meters).
+    Velocities v1,v2 are (vx,vy) in m/s.
+
+    Returns:
+        (tcpa_seconds, distance_at_tcpa_m)
+
+    Notes:
+        This uses analytic solution of two linear trajectories.
+    """
+    import numpy as _np
+
+    p1v = _np.array(p1, dtype=float)
+    p2v = _np.array(p2, dtype=float)
+    v1v = _np.array(v1, dtype=float)
+    v2v = _np.array(v2, dtype=float)
+
+    dv = v1v - v2v
+    dp = p1v - p2v
+
+    dv2 = _np.dot(dv, dv)
+    if dv2 == 0:
+        # Parallel same speed
+        tcpa = 0.0
+    else:
+        tcpa = -_np.dot(dp, dv) / dv2
+
+    # clamp tcpa to future only (could be negative if past CPA)
+    if tcpa < 0:
+        tcpa = 0.0
+
+    pos1_at = p1v + v1v * tcpa
+    pos2_at = p2v + v2v * tcpa
+    dist = float(_np.linalg.norm(pos1_at - pos2_at))
+
+    return float(tcpa), float(dist)

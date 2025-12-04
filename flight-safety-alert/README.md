@@ -198,6 +198,30 @@ The model uses the following engineered features:
 - **Serialization:** joblib
 - **Metrics:** Accuracy, ROC-AUC, Precision, Recall
 
+## New / Demo Notes
+
+This repository now includes:
+
+- Ingestion replay support (`REPLAY_MODE`) using `sample_data/sample_flights.csv`.
+- H3 prefilter and BallTree indexing for candidate generation.
+- A simple Streamlit ATC demo at `src/web/ui_streamlit.py` that runs locally without the API.
+- Feature builder and labeler for constructing training rows from candidate pairs.
+
+Quick local (no DB) demo:
+
+```powershell
+# 1) install
+python -m venv .venv; .\.venv\Scripts\Activate; pip install -r requirements.txt
+
+# 2) run ingest worker once (uses REPLAY_MODE by default)
+python -c "import sys; sys.path.insert(0, r'd:/TheFlightProject/flight-safety-alert'); from src.app.ingest_worker import IngestWorker; import asyncio; asyncio.run(IngestWorker().run_once())"
+
+# 3) run Streamlit demo
+streamlit run src/web/ui_streamlit.py
+```
+
+Unit tests added for feature builder and OpenSky replay. Run `pytest -q` to execute them.
+
 ## Environment Variables
 
 ```

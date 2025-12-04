@@ -21,6 +21,25 @@ services:
     networks:
       - flight-network
 
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: flight-safety-postgres
+    environment:
+      POSTGRES_DB: flight_db
+      POSTGRES_USER: flightuser
+      POSTGRES_PASSWORD: flightpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./infra/init_db_postgis.sql:/docker-entrypoint-initdb.d/init.sql
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flightuser"]
+      timeout: 20s
+      retries: 10
+    networks:
+      - flight-network
+
   api:
     build:
       context: .
@@ -30,12 +49,16 @@ services:
       - "8000:8000"
     environment:
       DATABASE_URL: mysql://flightuser:flightpass@mysql:3306/flight_db
+      POSTGRES_DATABASE_URL: postgresql://flightuser:flightpass@postgres:5432/flight_db
       API_HOST: 0.0.0.0
       API_PORT: 8000
       LOG_LEVEL: INFO
       MODEL_PATH: /app/src/models/artifacts/model.joblib
+      REPLAY_MODE: 0
     depends_on:
       mysql:
+        condition: service_healthy
+      postgres:
         condition: service_healthy
     volumes:
       - ./src:/app/src
@@ -53,16 +76,19 @@ services:
       - "8501:8501"
     environment:
       API_URL: http://api:8000
+      REPLAY_MODE: 0
     depends_on:
       - api
     volumes:
       - ./src:/app/src
     networks:
       - flight-network
-    command: streamlit run src/web/ui.py --server.port=8501 --server.address=0.0.0.0
+    command: streamlit run src/web/ui_streamlit.py --server.port=8501 --server.address=0.0.0.0
 
 volumes:
   mysql_data:
+    driver: local
+  postgres_data:
     driver: local
 
 networks:

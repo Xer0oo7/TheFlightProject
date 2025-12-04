@@ -3,10 +3,11 @@
 import os
 import logging
 from pathlib import Path
-from typing import Dict, Tuple
+from typing import Dict, Tuple, List, Any
 import joblib
 import numpy as np
 from src.data.preprocess import extract_features
+from src.models.feature_builder import vectorize_features
 
 logger = logging.getLogger(__name__)
 
@@ -76,6 +77,44 @@ class InferenceEngine:
         except Exception as e:
             logger.error(f"Prediction error: {e}")
             return 0.5, 0.0
+
+    @classmethod
+    def predict_batch(cls, pair_features: List[Dict[str, Any]]) -> List[float]:
+        """Predict scores for a batch of pair feature dictionaries.
+
+        This method vectorizes features and uses the loaded model if available.
+        If no model is present, a lightweight heuristic is used.
+        """
+        model = cls.load_model()
+        if not pair_features:
+            return []
+
+        X = vectorize_features(pair_features)
+
+        # heuristic fallback when no model
+        if model is None:
+            scores = []
+            for row in X:
+                dist = float(row[0])
+                tcpa = float(row[4])
+                cpa = float(row[5])
+                score = 0.0
+                if tcpa > 0:
+                    score += 1.0 / (1.0 + tcpa)
+                if cpa > 0:
+                    score += 1.0 / (1.0 + cpa)
+                score += 1.0 / (1.0 + dist)
+                scores.append(float(score))
+            return scores
+
+        try:
+            probs = model.predict_proba(X)
+            if probs.shape[1] >= 2:
+                return list(probs[:, 1])
+            return list(np.asarray(probs).ravel())
+        except Exception:
+            preds = model.predict(X)
+            return [float(p) for p in preds]
 
     @classmethod
     def is_healthy(cls) -> bool:

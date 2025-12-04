@@ -44,6 +44,13 @@ async def startup_event():
 
     InferenceEngine.load_model()
 
+# Include extension router (predict-pairs, predict-single-pair)
+try:
+    from src.app.api_extensions import router as ext_router
+    app.include_router(ext_router)
+except Exception:
+    logger.debug("Optional API extensions not available")
+
 
 # Pydantic models
 class FlightState(BaseModel):
