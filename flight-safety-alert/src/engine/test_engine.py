@@ -148,3 +148,133 @@ class calculation:
             "pos1_tcpa": (lat1_cpa, lon1_cpa, float(p1z)),
             "pos2_tcpa": (lat2_cpa, lon2_cpa, float(p2z))
         }
+
+
+if __name__ == "__main__":
+    """
+    Example usage of the calculation class with sample flight data.
+    Run this file directly to see a demonstration of conflict detection.
+    """
+    print("=" * 70)
+    print("Flight Conflict Detection - Sample Demonstration")
+    print("=" * 70)
+    
+    # Sample Flight 1: Aircraft heading East near JFK Airport
+    flight1 = {
+        "lat": 40.6413,
+        "lon": -73.8781,
+        "alt_m": 3000.0,
+        "speed_m_s": 250.0,  # knots
+        "heading_deg": 90.0,  # East
+        "vertical_rate_m_s": 0.0,
+        "timestamp_s": 1000.0
+    }
+    
+    # Sample Flight 2: Aircraft heading West, converging with Flight 1
+    flight2 = {
+        "lat": 40.6413,
+        "lon": -73.6781,
+        "alt_m": 3050.0,
+        "speed_m_s": 250.0,  # knots
+        "heading_deg": 270.0,  # West
+        "vertical_rate_m_s": 0.0,
+        "timestamp_s": 1000.0
+    }
+    
+    print("\n--- Flight 1 Data ---")
+    print(f"Position: ({flight1['lat']:.4f}°, {flight1['lon']:.4f}°)")
+    print(f"Altitude: {flight1['alt_m']:.0f} m")
+    print(f"Speed: {flight1['speed_m_s']:.0f} knots")
+    print(f"Heading: {flight1['heading_deg']:.0f}° (East)")
+    print(f"Vertical Rate: {flight1['vertical_rate_m_s']:.1f} m/s")
+    print(f"Timestamp: {flight1['timestamp_s']:.0f} s")
+    
+    print("\n--- Flight 2 Data ---")
+    print(f"Position: ({flight2['lat']:.4f}°, {flight2['lon']:.4f}°)")
+    print(f"Altitude: {flight2['alt_m']:.0f} m")
+    print(f"Speed: {flight2['speed_m_s']:.0f} knots")
+    print(f"Heading: {flight2['heading_deg']:.0f}° (West)")
+    print(f"Vertical Rate: {flight2['vertical_rate_m_s']:.1f} m/s")
+    print(f"Timestamp: {flight2['timestamp_s']:.0f} s")
+    
+    # Create calculation instance
+    print("\n" + "=" * 70)
+    print("Performing Conflict Analysis...")
+    print("=" * 70)
+    
+    calc = calculation(flight1, flight2)
+    
+    # Display projected states
+    print("\n--- Projected States at Reference Time ---")
+    print(f"Reference Time: {calc.t_ref:.0f} s")
+    print(f"\nFlight 1 ENU Position: ({calc.state1['x']:.1f}, {calc.state1['y']:.1f}, {calc.state1['z']:.1f}) m")
+    print(f"Flight 1 Velocity: ({calc.state1['vx']:.2f}, {calc.state1['vy']:.2f}, {calc.state1['vz']:.2f}) m/s")
+    print(f"\nFlight 2 ENU Position: ({calc.state2['x']:.1f}, {calc.state2['y']:.1f}, {calc.state2['z']:.1f}) m")
+    print(f"Flight 2 Velocity: ({calc.state2['vx']:.2f}, {calc.state2['vy']:.2f}, {calc.state2['vz']:.2f}) m/s")
+    
+    # Compute conflict with standard thresholds
+    result = calc.compute_conflict(
+        horiz_thresh_m=9260.0,  # 5 nautical miles
+        vert_thresh_m=305.0,     # 1000 feet
+        horizon_s=600.0          # 10 minutes
+    )
+    
+    print("\n" + "=" * 70)
+    print("Conflict Detection Results")
+    print("=" * 70)
+    print(f"\nTime to Closest Point of Approach (TCPA): {result['tcpa_sec']:.1f} seconds")
+    print(f"TCPA within horizon (0-600s): {result['in_horizon']}")
+    print(f"\nHorizontal distance at TCPA: {result['dist_at_tcpa_m']:.1f} m ({result['dist_at_tcpa_m']/1852:.2f} NM)")
+    print(f"Vertical separation at TCPA: {result['alt_diff_at_tcpa_m']:.1f} m ({result['alt_diff_at_tcpa_m']/0.3048:.0f} ft)")
+    
+    print(f"\n{'*** CONFLICT DETECTED! ***' if result['conflict'] else '[OK] No Conflict'}")
+    
+    if result['conflict']:
+        print("\nThresholds exceeded:")
+        if result['dist_at_tcpa_m'] <= 9260.0:
+            print(f"  - Horizontal separation: {result['dist_at_tcpa_m']:.1f} m < 9260 m (5 NM)")
+        if result['alt_diff_at_tcpa_m'] <= 305.0:
+            print(f"  - Vertical separation: {result['alt_diff_at_tcpa_m']:.1f} m < 305 m (1000 ft)")
+    
+    print("\n--- Positions at TCPA ---")
+    lat1, lon1, alt1 = result['pos1_tcpa']
+    lat2, lon2, alt2 = result['pos2_tcpa']
+    print(f"Flight 1: ({lat1:.4f}°, {lon1:.4f}°, {alt1:.0f} m)")
+    print(f"Flight 2: ({lat2:.4f}°, {lon2:.4f}°, {alt2:.0f} m)")
+    
+    # Additional example: Non-conflicting scenario
+    print("\n" + "=" * 70)
+    print("Testing Non-Conflicting Scenario")
+    print("=" * 70)
+    
+    flight3 = {
+        "lat": 40.6413,
+        "lon": -73.8781,
+        "alt_m": 3000.0,
+        "speed_m_s": 250.0,
+        "heading_deg": 90.0,
+        "vertical_rate_m_s": 0.0,
+        "timestamp_s": 1000.0
+    }
+    
+    flight4 = {
+        "lat": 40.6413,
+        "lon": -73.6781,
+        "alt_m": 6000.0,  # Much higher altitude
+        "speed_m_s": 250.0,
+        "heading_deg": 270.0,
+        "vertical_rate_m_s": 0.0,
+        "timestamp_s": 1000.0
+    }
+    
+    calc2 = calculation(flight3, flight4)
+    result2 = calc2.compute_conflict()
+    
+    print(f"\nFlight 3 altitude: {flight3['alt_m']:.0f} m")
+    print(f"Flight 4 altitude: {flight4['alt_m']:.0f} m")
+    print(f"Vertical separation at TCPA: {result2['alt_diff_at_tcpa_m']:.1f} m ({result2['alt_diff_at_tcpa_m']/0.3048:.0f} ft)")
+    print(f"\n{'*** CONFLICT DETECTED! ***' if result2['conflict'] else '[OK] No Conflict - Sufficient vertical separation'}")
+    
+    print("\n" + "=" * 70)
+    print("Demonstration Complete")
+    print("=" * 70)
