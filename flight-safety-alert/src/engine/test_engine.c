@@ -3,7 +3,10 @@
 #include <math.h>
 #include <stdbool.h>
 #include <time.h>
+#include <stdatomic.h>
+#include <sched.h>
 #include <sys/time.h>
+#include <pthread.h>
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
@@ -48,6 +51,137 @@ typedef struct
     double pos1_lat_tcpa, pos1_lon_tcpa, pos1_alt_tcpa;
     double pos2_lat_tcpa, pos2_lon_tcpa, pos2_alt_tcpa;
 } ConflictResult;
+
+/* Pair of flights to check */
+typedef struct {
+    Flight a;
+    Flight b;
+} Pair;
+
+/* Lightweight pair of indices to avoid copying Flight structs between threads */
+typedef struct { int ia; int ib; } PairIdx;
+/* Lock-free circular queue (ring buffer) for PairIdx using C11 atomics */
+#define QSIZE 1024
+_Static_assert((QSIZE & (QSIZE - 1)) == 0, "QSIZE must be power of two");
+static PairIdx queue_pairs[QSIZE];
+static atomic_size_t pair_head = 0; /* next to consume */
+static atomic_size_t pair_tail = 0; /* next to produce */
+static atomic_bool pair_ready[QSIZE];
+
+#define RQSIZE 1024
+_Static_assert((RQSIZE & (RQSIZE - 1)) == 0, "RQSIZE must be power of two");
+/* Results queue stores indices + ConflictResult to avoid large copies */
+static ConflictResult results_queue[RQSIZE];
+static PairIdx results_pairs[RQSIZE];
+static atomic_size_t result_head = 0; /* next to consume by output */
+static atomic_size_t result_tail = 0; /* next to produce by consumers */
+static atomic_bool result_ready[RQSIZE];
+
+/* Control flags */
+static atomic_bool producer_done = ATOMIC_VAR_INIT(false);
+static atomic_bool work_done = ATOMIC_VAR_INIT(false); /* set when producer+consumers finished */
+
+/* Global flights pointer for consumers/output to access without copying */
+static Flight *g_flights = NULL;
+static int g_n_flights = 0;
+
+/* Helper: push pair into queue (blocks if full) */
+/* push pair by indices (lock-free) -- single producer expected
+   waits (spins + yields) if buffer is full */
+void push_pair_indices(int ia, int ib) {
+    size_t mask = QSIZE - 1;
+    size_t pos;
+    while (1) {
+        size_t tail = atomic_load_explicit(&pair_tail, memory_order_relaxed);
+        size_t head = atomic_load_explicit(&pair_head, memory_order_acquire);
+        if ((tail - head) >= QSIZE) {
+            /* buffer full, yield briefly */
+            struct timespec ts = {0, 1000000}; /* 1ms */
+            nanosleep(&ts, NULL);
+            continue;
+        }
+        /* reserve slot (single producer, relaxed is ok) */
+        pos = tail;
+        atomic_store_explicit(&pair_tail, tail + 1, memory_order_release);
+        break;
+    }
+    size_t idx = pos & mask;
+    queue_pairs[idx].ia = ia;
+    queue_pairs[idx].ib = ib;
+    atomic_store_explicit(&pair_ready[idx], true, memory_order_release);
+}
+
+/* Helper: pop pair from queue, returns 0 on success, -1 if producer_done and empty */
+int pop_pair_indices(int *ia, int *ib) {
+    size_t mask = QSIZE - 1;
+    while (1) {
+        size_t head = atomic_load_explicit(&pair_head, memory_order_relaxed);
+        size_t tail = atomic_load_explicit(&pair_tail, memory_order_acquire);
+        if (head >= tail) {
+            if (atomic_load_explicit(&producer_done, memory_order_acquire)) return -1;
+            /* empty: wait briefly */
+            struct timespec ts = {0, 1000000};
+            nanosleep(&ts, NULL);
+            continue;
+        }
+        size_t pos = atomic_fetch_add_explicit(&pair_head, 1, memory_order_acq_rel);
+        size_t idx = pos & mask;
+        /* wait until producer marks this slot ready */
+        while (!atomic_load_explicit(&pair_ready[idx], memory_order_acquire)) {
+            struct timespec ts = {0, 500000}; /* 0.5ms */
+            nanosleep(&ts, NULL);
+        }
+        /* read and clear ready flag */
+        *ia = queue_pairs[idx].ia;
+        *ib = queue_pairs[idx].ib;
+        atomic_store_explicit(&pair_ready[idx], false, memory_order_release);
+        return 0;
+    }
+}
+
+/* Push result */
+/* push result (lock-free, multiple producers allowed) */
+void push_result_indices(int ia, int ib, ConflictResult r) {
+    size_t mask = RQSIZE - 1;
+    size_t pos = atomic_fetch_add_explicit(&result_tail, 1, memory_order_acq_rel);
+    /* wait if buffer full */
+    while ((pos - atomic_load_explicit(&result_head, memory_order_acquire)) >= RQSIZE) {
+        struct timespec ts = {0, 1000000};
+        nanosleep(&ts, NULL);
+    }
+    size_t idx = pos & mask;
+    results_pairs[idx].ia = ia;
+    results_pairs[idx].ib = ib;
+    results_queue[idx] = r;
+    atomic_store_explicit(&result_ready[idx], true, memory_order_release);
+}
+
+/* Pop result; returns 0 on success, -1 if producer_done and queue empty */
+int pop_result_indices(int *ia, int *ib, ConflictResult *rout) {
+    size_t mask = RQSIZE - 1;
+    while (1) {
+        size_t head = atomic_load_explicit(&result_head, memory_order_relaxed);
+        size_t tail = atomic_load_explicit(&result_tail, memory_order_acquire);
+        if (head >= tail) {
+            /* empty */
+            if (atomic_load_explicit(&work_done, memory_order_acquire)) return -1;
+            struct timespec ts = {0, 1000000};
+            nanosleep(&ts, NULL);
+            continue;
+        }
+        size_t pos = atomic_fetch_add_explicit(&result_head, 1, memory_order_acq_rel);
+        size_t idx = pos & mask;
+        while (!atomic_load_explicit(&result_ready[idx], memory_order_acquire)) {
+            struct timespec ts = {0, 500000};
+            nanosleep(&ts, NULL);
+        }
+        *ia = results_pairs[idx].ia;
+        *ib = results_pairs[idx].ib;
+        *rout = results_queue[idx];
+        atomic_store_explicit(&result_ready[idx], false, memory_order_release);
+        return 0;
+    }
+}
 
 /* "calculation" class equivalent */
 typedef struct
@@ -276,6 +410,91 @@ ConflictResult compute_conflict(Calculation *calc,
     return result;
 }
 
+/* ---------------- Thread worker implementations ---------------- */
+
+typedef struct {
+    Flight *flights;
+    int n;
+    double proximity_thresh_m; /* producer threshold to enqueue candidate pairs */
+} ProducerArgs;
+
+/* Producer: scans all pairs once and enqueues pairs within proximity */
+void *producer_thread(void *arg) {
+    ProducerArgs *pargs = (ProducerArgs *)arg;
+    Flight *flights = pargs->flights;
+    int n = pargs->n;
+    double proximity = pargs->proximity_thresh_m;
+
+    /* Use a reference time equal to the max timestamp among flights */
+    double t_ref = 0.0;
+    for (int i = 0; i < n; ++i) if (flights[i].timestamp_s > t_ref) t_ref = flights[i].timestamp_s;
+
+    /* Precompute states at t_ref for all flights */
+    State *states = malloc(sizeof(State) * n);
+    for (int i = 0; i < n; ++i) {
+        Calculation tmp;
+        tmp.t_ref = t_ref;
+        states[i] = project_to_tref(&tmp, flights[i], true);
+    }
+
+    /* Enqueue candidate pairs whose horizontal distance <= proximity */
+    for (int i = 0; i < n; ++i) {
+        for (int j = i + 1; j < n; ++j) {
+            double dx = states[i].x - states[j].x;
+            double dy = states[i].y - states[j].y;
+            double d = hypot(dx, dy);
+            if (d <= proximity) {
+                /* push indices only to avoid copying Flight structs */
+                push_pair_indices(i, j);
+            }
+        }
+    }
+
+    free(states);
+
+    /* signal completion to consumers */
+    atomic_store_explicit(&producer_done, true, memory_order_release);
+
+    /* consumers will stop when queue empty and producer_done true */
+
+    return NULL;
+}
+
+/* Consumer: pop candidate pair, compute conflict, push result if conflict */
+void *consumer_thread(void *arg) {
+    (void)arg;
+    int ia, ib;
+    while (pop_pair_indices(&ia, &ib) == 0) {
+        /* Access flights by index to avoid copying */
+        Flight a = g_flights[ia];
+        Flight b = g_flights[ib];
+        Calculation calc;
+        calculation_init(&calc, a, b);
+        ConflictResult r = compute_conflict(&calc, 9260.0, 305.0, 600.0);
+        if (r.conflict) {
+            push_result_indices(ia, ib, r);
+        }
+    }
+    return NULL;
+}
+
+/* Output thread: print results until producer_done and results empty */
+void *output_thread(void *arg) {
+    (void)arg;
+    int ia, ib;
+    ConflictResult r;
+    while (1) {
+        int ok = pop_result_indices(&ia, &ib, &r);
+        if (ok != 0) break;
+        /* Print the conflict details (positions are already in result) */
+        printf("[ALERT] Conflict detected: TCPA=%.1f s, horiz=%.1f m, vert=%.1f m\n",
+               r.tcpa_sec, r.dist_at_tcpa_m, r.alt_diff_at_tcpa_m);
+        printf("  Flight A pos at TCPA: (%.6f, %.6f, %.1f m)\n", r.pos1_lat_tcpa, r.pos1_lon_tcpa, r.pos1_alt_tcpa);
+        printf("  Flight B pos at TCPA: (%.6f, %.6f, %.1f m)\n", r.pos2_lat_tcpa, r.pos2_lon_tcpa, r.pos2_alt_tcpa);
+    }
+    return NULL;
+}
+
 int main(void)
 {
     /*
@@ -305,49 +524,57 @@ int main(void)
         .vertical_rate_m_s = 0.0,
         .timestamp_s = 1000.0};
 
-    /* Time only the core calculations */
-    struct timeval start_calc, end_calc;
-    gettimeofday(&start_calc, NULL);
+    /* Multithreaded run: producer detects proximity pairs, consumers compute conflict, output prints alerts */
+    Flight flights[] = { flight1, flight2,
+                         { .lat = 40.6413, .lon = -73.8781, .alt_m = 3000.0, .speed_m_s = 250.0, .heading_deg = 90.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+                         { .lat = 40.6413, .lon = -73.6781, .alt_m = 6000.0, .speed_m_s = 250.0, .heading_deg = 270.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 }
+    };
+    int n_flights = sizeof(flights) / sizeof(flights[0]);
 
-    Calculation calc;
-    calculation_init(&calc, flight1, flight2);
+    /* expose flights to consumers/output as indices to avoid copies */
+    g_flights = flights;
+    g_n_flights = n_flights;
 
-    ConflictResult result = compute_conflict(
-        &calc,
-        9260.0, /* 5 nautical miles */
-        305.0,  /* 1000 feet */
-        600.0   /* 10 minutes */
-    );
+    /* spawn threads */
+    pthread_t prod_th;
+    pthread_t consumer_ths[2];
+    pthread_t out_th;
 
-    Flight flight3 = {
-        .lat = 40.6413,
-        .lon = -73.8781,
-        .alt_m = 3000.0,
-        .speed_m_s = 250.0,
-        .heading_deg = 90.0,
-        .vertical_rate_m_s = 0.0,
-        .timestamp_s = 1000.0};
+    ProducerArgs pargs;
+    pargs.flights = flights;
+    pargs.n = n_flights;
+    pargs.proximity_thresh_m = 10000.0; /* 10 km proximity check */
 
-    Flight flight4 = {
-        .lat = 40.6413,
-        .lon = -73.6781,
-        .alt_m = 6000.0, /* Much higher altitude */
-        .speed_m_s = 250.0,
-        .heading_deg = 270.0,
-        .vertical_rate_m_s = 0.0,
-        .timestamp_s = 1000.0};
+    /* start producer */
+    if (pthread_create(&prod_th, NULL, producer_thread, &pargs) != 0) {
+        fprintf(stderr, "Failed to create producer thread\n");
+        return 1;
+    }
 
-    Calculation calc2;
-    calculation_init(&calc2, flight3, flight4);
-    ConflictResult result2 = compute_conflict(&calc2, 9260.0, 305.0, 600.0);
+    /* start consumers */
+    for (int i = 0; i < 2; ++i) {
+        if (pthread_create(&consumer_ths[i], NULL, consumer_thread, NULL) != 0) {
+            fprintf(stderr, "Failed to create consumer thread %d\n", i);
+            return 1;
+        }
+    }
 
-    gettimeofday(&end_calc, NULL);
-    long calc_seconds = end_calc.tv_sec - start_calc.tv_sec;
-    long calc_micros = end_calc.tv_usec - start_calc.tv_usec;
-    double calc_time = calc_seconds + calc_micros / 1e6;
+    /* start output thread */
+    if (pthread_create(&out_th, NULL, output_thread, NULL) != 0) {
+        fprintf(stderr, "Failed to create output thread\n");
+        return 1;
+    }
 
-    /* Silent execution - no printing */
-    // Timing is still done internally but not printed
+    /* wait for producer */
+    pthread_join(prod_th, NULL);
 
+    /* wait for consumers to finish (they exit when producer_done and queue empty) */
+    for (int i = 0; i < 2; ++i) pthread_join(consumer_ths[i], NULL);
+
+    /* At this point, consumers have finished producing results; notify output thread to finish when queue drained */
+    atomic_store_explicit(&work_done, true, memory_order_release);
+    pthread_join(out_th, NULL);
+
+    /* Done */
     return 0;
 }
