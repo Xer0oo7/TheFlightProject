@@ -1,0 +1,26 @@
+Flight best_case[10] = {
+  { .lat = 40.1413, .lon = -73.7781, .alt_m = 1000.0,  .speed_m_s = 230.0, .heading_deg = 45.0,  .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+  { .lat = 40.6413, .lon = -74.3781, .alt_m = 2200.0,  .speed_m_s = 260.0, .heading_deg = 135.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+  { .lat = 41.1413, .lon = -73.2781, .alt_m = 3400.0,  .speed_m_s = 240.0, .heading_deg = 315.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+  { .lat = 40.6413, .lon = -72.6781, .alt_m = 4600.0,  .speed_m_s = 210.0, .heading_deg = 270.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+  { .lat = 41.6413, .lon = -73.7781, .alt_m = 5800.0,  .speed_m_s = 280.0, .heading_deg = 180.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+  { .lat = 40.1413, .lon = -74.8781, .alt_m = 7000.0,  .speed_m_s = 200.0, .heading_deg = 60.0,  .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+  { .lat = 42.1413, .lon = -72.2781, .alt_m = 8200.0,  .speed_m_s = 250.0, .heading_deg = 300.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+  { .lat = 39.6413, .lon = -73.2781, .alt_m = 9400.0,  .speed_m_s = 270.0, .heading_deg = 120.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+  { .lat = 40.6413, .lon = -75.2781, .alt_m =10600.0,  .speed_m_s = 240.0, .heading_deg = 330.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+  { .lat = 43.1413, .lon = -73.7781, .alt_m =11800.0,  .speed_m_s = 260.0, .heading_deg = 210.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 }
+};
+
+
+Flight worst_case[10] = {
+  { .lat = 40.6520, .lon = -73.7680, .alt_m = 3000.0, .speed_m_s = 250.0, .heading_deg = 225.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+  { .lat = 40.6306, .lon = -73.7886, .alt_m = 3050.0, .speed_m_s = 255.0, .heading_deg = 45.0,  .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+  { .lat = 40.6565, .lon = -73.7855, .alt_m = 2950.0, .speed_m_s = 245.0, .heading_deg = 135.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+  { .lat = 40.6280, .lon = -73.7670, .alt_m = 3020.0, .speed_m_s = 260.0, .heading_deg = 315.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+  { .lat = 40.6430, .lon = -73.7600, .alt_m = 2980.0, .speed_m_s = 240.0, .heading_deg = 200.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+  { .lat = 40.6490, .lon = -73.7890, .alt_m = 3010.0, .speed_m_s = 250.0, .heading_deg = 95.0,  .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+  { .lat = 40.6360, .lon = -73.7715, .alt_m = 2990.0, .speed_m_s = 235.0, .heading_deg = 350.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+  { .lat = 40.6475, .lon = -73.7725, .alt_m = 3030.0, .speed_m_s = 265.0, .heading_deg = 250.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+  { .lat = 40.6390, .lon = -73.7820, .alt_m = 3045.0, .speed_m_s = 245.0, .heading_deg = 80.0,  .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
+  { .lat = 40.6450, .lon = -73.7770, .alt_m = 3005.0, .speed_m_s = 255.0, .heading_deg = 10.0,  .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 }
+};
