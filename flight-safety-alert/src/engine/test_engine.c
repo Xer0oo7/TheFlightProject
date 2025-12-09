@@ -525,13 +525,37 @@ void *output_thread(void *arg)
         if (ok != 0)
             break;
         /* Print the conflict details (positions are already in result) */
-        // printf("[ALERT] Conflict detected: TCPA=%.1f s, horiz=%.1f m, vert=%.1f m\n",
-        //        r.tcpa_sec, r.dist_at_tcpa_m, r.alt_diff_at_tcpa_m);
-        // printf("  Flight A pos at TCPA: (%.6f, %.6f, %.1f m)\n", r.pos1_lat_tcpa, r.pos1_lon_tcpa, r.pos1_alt_tcpa);
-        // printf("  Flight B pos at TCPA: (%.6f, %.6f, %.1f m)\n", r.pos2_lat_tcpa, r.pos2_lon_tcpa, r.pos2_alt_tcpa);
+        printf("[ALERT] Conflict detected: TCPA=%.1f s, horiz=%.1f m, vert=%.1f m\n",
+               r.tcpa_sec, r.dist_at_tcpa_m, r.alt_diff_at_tcpa_m);
+        printf("  Flight A pos at TCPA: (%.6f, %.6f, %.1f m)\n", r.pos1_lat_tcpa, r.pos1_lon_tcpa, r.pos1_alt_tcpa);
+        printf("  Flight B pos at TCPA: (%.6f, %.6f, %.1f m)\n", r.pos2_lat_tcpa, r.pos2_lon_tcpa, r.pos2_alt_tcpa);
     }
     return NULL;
 }
+
+Flight best_case[10] = {
+    {.lat = 40.1413, .lon = -73.7781, .alt_m = 1000.0, .speed_m_s = 230.0, .heading_deg = 45.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
+    {.lat = 40.6413, .lon = -74.3781, .alt_m = 2200.0, .speed_m_s = 260.0, .heading_deg = 135.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
+    {.lat = 41.1413, .lon = -73.2781, .alt_m = 3400.0, .speed_m_s = 240.0, .heading_deg = 315.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
+    {.lat = 40.6413, .lon = -72.6781, .alt_m = 4600.0, .speed_m_s = 210.0, .heading_deg = 270.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
+    {.lat = 41.6413, .lon = -73.7781, .alt_m = 5800.0, .speed_m_s = 280.0, .heading_deg = 180.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
+    {.lat = 40.1413, .lon = -74.8781, .alt_m = 7000.0, .speed_m_s = 200.0, .heading_deg = 60.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
+    {.lat = 42.1413, .lon = -72.2781, .alt_m = 8200.0, .speed_m_s = 250.0, .heading_deg = 300.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
+    {.lat = 39.6413, .lon = -73.2781, .alt_m = 9400.0, .speed_m_s = 270.0, .heading_deg = 120.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
+    {.lat = 40.6413, .lon = -75.2781, .alt_m = 10600.0, .speed_m_s = 240.0, .heading_deg = 330.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
+    {.lat = 43.1413, .lon = -73.7781, .alt_m = 11800.0, .speed_m_s = 260.0, .heading_deg = 210.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0}};
+
+Flight worst_case[10] = {
+    {.lat = 40.6520, .lon = -73.7680, .alt_m = 3000.0, .speed_m_s = 250.0, .heading_deg = 225.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
+    {.lat = 40.6306, .lon = -73.7886, .alt_m = 3050.0, .speed_m_s = 255.0, .heading_deg = 45.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
+    {.lat = 40.6565, .lon = -73.7855, .alt_m = 2950.0, .speed_m_s = 245.0, .heading_deg = 135.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
+    {.lat = 40.6280, .lon = -73.7670, .alt_m = 3020.0, .speed_m_s = 260.0, .heading_deg = 315.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
+    {.lat = 40.6430, .lon = -73.7600, .alt_m = 2980.0, .speed_m_s = 240.0, .heading_deg = 200.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
+    {.lat = 40.6490, .lon = -73.7890, .alt_m = 3010.0, .speed_m_s = 250.0, .heading_deg = 95.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
+    {.lat = 40.6360, .lon = -73.7715, .alt_m = 2990.0, .speed_m_s = 235.0, .heading_deg = 350.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
+    {.lat = 40.6475, .lon = -73.7725, .alt_m = 3030.0, .speed_m_s = 265.0, .heading_deg = 250.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
+    {.lat = 40.6390, .lon = -73.7820, .alt_m = 3045.0, .speed_m_s = 245.0, .heading_deg = 80.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
+    {.lat = 40.6450, .lon = -73.7770, .alt_m = 3005.0, .speed_m_s = 255.0, .heading_deg = 10.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0}};
 
 int main(void)
 {
@@ -539,104 +563,70 @@ int main(void)
         Example usage of the Calculation "class" with sample flight data.
         Equivalent to the Python __main__ block.
     */
-    struct timeval start_total, end_total;
-    gettimeofday(&start_total, NULL);
 
-    /* Sample Flight 1: Aircraft heading East near JFK Airport */
-    Flight flight1 = {
-        .lat = 40.6413,
-        .lon = -73.8781,
-        .alt_m = 3000.0,
-        .speed_m_s = 250.0,  /* knots */
-        .heading_deg = 90.0, /* East */
-        .vertical_rate_m_s = 0.0,
-        .timestamp_s = 1000.0};
+    /* Use test data from TestData.txt */
+    int n_flights = 10;
+    Flight *flights = worst_case; /* or best_case for no conflicts */
 
-    /* Sample Flight 2: Aircraft heading West, converging with Flight 1 */
-    Flight flight2 = {
-        .lat = 40.6413,
-        .lon = -73.6781,
-        .alt_m = 3050.0,
-        .speed_m_s = 250.0,   /* knots */
-        .heading_deg = 270.0, /* West */
-        .vertical_rate_m_s = 0.0,
-        .timestamp_s = 1000.0};
-
-    /* Generate random flights for testing ~100k pairs */
-    int n_flights = 448; /* C(448,2) ≈ 100k pairs */
-    Flight *flights = malloc(sizeof(Flight) * n_flights);
-    srand(time(NULL));
-    for (int i = 0; i < n_flights; i++)
+    for (int iter = 0; iter < 10; iter++)
     {
-        flights[i].lat = 40.6413 + (rand() % 200 - 100) * 0.01; /* ±1 deg */
-        flights[i].lon = -73.7781 + (rand() % 200 - 100) * 0.01;
-        flights[i].alt_m = rand() % 10000;
-        flights[i].speed_m_s = 200 + rand() % 100; /* 200-300 knots */
-        flights[i].heading_deg = rand() % 360;
-        flights[i].vertical_rate_m_s = rand() % 2000 - 1000; /* -1000 to 1000 m/s */
-        flights[i].timestamp_s = 1000.0;
-    }
+        struct timeval start_total, end_total;
+        gettimeofday(&start_total, NULL);
 
-    /* expose flights to consumers/output as indices to avoid copies */
-    g_flights = flights;
-    g_n_flights = n_flights;
+        /* expose flights to consumers/output as indices to avoid copies */
+        g_flights = flights;
+        g_n_flights = n_flights;
 
-    /* spawn threads */
-    pthread_t prod_th;
-    pthread_t consumer_ths[2];
-    pthread_t out_th;
+        /* spawn threads */
+        pthread_t prod_th;
+        pthread_t consumer_ths[2];
+        pthread_t out_th;
 
-    ProducerArgs pargs;
-    pargs.flights = flights;
-    pargs.n = n_flights;
-    pargs.proximity_thresh_m = 1e9; /* large proximity check for worst case */
+        ProducerArgs pargs;
+        pargs.flights = flights;
+        pargs.n = n_flights;
+        pargs.proximity_thresh_m = 1e9; /* large proximity check */
 
-    /* start producer */
-    if (pthread_create(&prod_th, NULL, producer_thread, &pargs) != 0)
-    {
-        fprintf(stderr, "Failed to create producer thread\n");
-        return 1;
-    }
-
-    /* start consumers */
-    for (int i = 0; i < 2; ++i)
-    {
-        if (pthread_create(&consumer_ths[i], NULL, consumer_thread, NULL) != 0)
+        /* start producer */
+        if (pthread_create(&prod_th, NULL, producer_thread, &pargs) != 0)
         {
-            fprintf(stderr, "Failed to create consumer thread %d\n", i);
+            fprintf(stderr, "Failed to create producer thread\n");
             return 1;
         }
+
+        /* start consumers */
+        for (int i = 0; i < 2; ++i)
+        {
+            if (pthread_create(&consumer_ths[i], NULL, consumer_thread, NULL) != 0)
+            {
+                fprintf(stderr, "Failed to create consumer thread %d\n", i);
+                return 1;
+            }
+        }
+
+        /* start output thread */
+        if (pthread_create(&out_th, NULL, output_thread, NULL) != 0)
+        {
+            fprintf(stderr, "Failed to create output thread\n");
+            return 1;
+        }
+
+        /* wait for producer */
+        pthread_join(prod_th, NULL);
+
+        /* wait for consumers to finish (they exit when producer_done and queue empty) */
+        for (int i = 0; i < 2; ++i)
+            pthread_join(consumer_ths[i], NULL);
+
+        /* At this point, consumers have finished producing results; notify output thread to finish when queue drained */
+        atomic_store_explicit(&work_done, true, memory_order_release);
+        pthread_join(out_th, NULL);
+
+        gettimeofday(&end_total, NULL);
+        double elapsed = (end_total.tv_sec - start_total.tv_sec) + (end_total.tv_usec - start_total.tv_usec) / 1000000.0;
+        printf("Iteration %d: %.6f seconds\n", iter + 1, elapsed);
     }
 
-    /* start output thread */
-    if (pthread_create(&out_th, NULL, output_thread, NULL) != 0)
-    {
-        fprintf(stderr, "Failed to create output thread\n");
-        return 1;
-    }
-
-    /* wait for producer */
-    pthread_join(prod_th, NULL);
-
-    /* wait for consumers to finish (they exit when producer_done and queue empty) */
-    for (int i = 0; i < 2; ++i)
-        pthread_join(consumer_ths[i], NULL);
-
-    /* At this point, consumers have finished producing results; notify output thread to finish when queue drained */
-    atomic_store_explicit(&work_done, true, memory_order_release);
-    pthread_join(out_th, NULL);
-
-    gettimeofday(&end_total, NULL);
-    double elapsed = (end_total.tv_sec - start_total.tv_sec) + (end_total.tv_usec - start_total.tv_usec) / 1000000.0;
-    int processed = atomic_load(&pairs_processed);
-    printf("Total execution time: %.6f seconds\n", elapsed);
-    printf("Pairs processed: %d\n", processed);
-    if (processed > 0)
-    {
-        printf("Time per pair: %.6f seconds\n", elapsed / processed);
-    }
-
-    free(flights);
     /* Done */
     return 0;
 }
