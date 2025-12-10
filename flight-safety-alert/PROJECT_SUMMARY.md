@@ -90,11 +90,6 @@ flight-safety-alert/
   - Graceful degradation if model unavailable
   - Feature extraction integration
 
-- [x] **Database Layer** (`src/app/db.py`)
-  - SQLAlchemy ORM with MySQL support
-  - Flight model definition
-  - Connection pooling & health checks
-  - Session management
 
 - [x] **Utility Functions** (`src/utils/geo.py`, `src/utils/timeutils.py`)
   - Haversine great-circle distance formula
