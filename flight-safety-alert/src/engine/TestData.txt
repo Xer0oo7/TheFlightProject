@@ -24,3 +24,4 @@ Flight worst_case[10] = {
   { .lat = 40.6390, .lon = -73.7820, .alt_m = 3045.0, .speed_m_s = 245.0, .heading_deg = 80.0,  .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 },
   { .lat = 40.6450, .lon = -73.7770, .alt_m = 3005.0, .speed_m_s = 255.0, .heading_deg = 10.0,  .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0 }
 };
+
