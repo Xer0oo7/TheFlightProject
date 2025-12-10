@@ -1,0 +1,1270 @@
+[ALERT] Conflict detected: TCPA=11.2 s, horiz=453.6 m, vert=50.0 m
+  Flight A pos at TCPA: (40.642834, -73.780081, 3000.0 m)
+  Flight B pos at TCPA: (40.639949, -73.776279, 3050.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=515.3 m, vert=50.0 m
+  Flight A pos at TCPA: (40.645318, -73.776807, 3000.0 m)
+  Flight B pos at TCPA: (40.649951, -73.776869, 2950.0 m)
+[ALERT] Conflict detected: TCPA=14.4 s, horiz=32.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.640233, -73.783509, 3000.0 m)
+  Flight B pos at TCPA: (40.640238, -73.783127, 3020.0 m)
+[ALERT] Conflict detected: TCPA=7.6 s, horiz=292.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645759, -73.776226, 3000.0 m)
+  Flight B pos at TCPA: (40.648231, -73.777412, 3010.0 m)
+[ALERT] Conflict detected: TCPA=8.0 s, horiz=282.1 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645418, -73.776675, 3000.0 m)
+  Flight B pos at TCPA: (40.644616, -73.773502, 2990.0 m)
+[ALERT] Conflict detected: TCPA=2.4 s, horiz=612.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.650028, -73.770599, 3000.0 m)
+  Flight B pos at TCPA: (40.646489, -73.776161, 3030.0 m)
+[ALERT] Conflict detected: TCPA=7.1 s, horiz=731.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.646216, -73.775623, 3000.0 m)
+  Flight B pos at TCPA: (40.640392, -73.771597, 3045.0 m)
+[ALERT] Conflict detected: TCPA=4.2 s, horiz=317.4 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648567, -73.772525, 3000.0 m)
+  Flight B pos at TCPA: (40.649877, -73.775867, 3005.0 m)
+[ALERT] Conflict detected: TCPA=15.9 s, horiz=204.1 m, vert=100.0 m
+  Flight A pos at TCPA: (40.643828, -73.771168, 3050.0 m)
+  Flight B pos at TCPA: (40.643791, -73.768750, 2950.0 m)
+[ALERT] Conflict detected: TCPA=9.7 s, horiz=271.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.638728, -73.777889, 3050.0 m)
+  Flight B pos at TCPA: (40.636287, -73.777921, 3020.0 m)
+[ALERT] Conflict detected: TCPA=9.9 s, horiz=1277.9 m, vert=70.0 m
+  Flight A pos at TCPA: (40.638882, -73.777687, 3050.0 m)
+  Flight B pos at TCPA: (40.632642, -73.764970, 2980.0 m)
+[ALERT] Conflict detected: TCPA=17.7 s, horiz=627.0 m, vert=40.0 m
+  Flight A pos at TCPA: (40.645396, -73.769101, 3050.0 m)
+  Flight B pos at TCPA: (40.647212, -73.762065, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=910.0 m, vert=60.0 m
+  Flight A pos at TCPA: (40.639678, -73.776637, 3050.0 m)
+  Flight B pos at TCPA: (40.647652, -73.774207, 2990.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=864.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.637473, -73.779543, 3050.0 m)
+  Flight B pos at TCPA: (40.644045, -73.785009, 3030.0 m)
+[ALERT] Conflict detected: TCPA=8.1 s, horiz=887.3 m, vert=5.0 m
+  Flight A pos at TCPA: (40.637368, -73.779682, 3050.0 m)
+  Flight B pos at TCPA: (40.640597, -73.770065, 3045.0 m)
+[ALERT] Conflict detected: TCPA=1.6 s, horiz=1872.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.631963, -73.786805, 3050.0 m)
+  Flight B pos at TCPA: (40.646898, -73.776559, 3005.0 m)
+[ALERT] Conflict detected: TCPA=12.9 s, horiz=1137.1 m, vert=70.0 m
+  Flight A pos at TCPA: (40.646181, -73.771900, 2950.0 m)
+  Flight B pos at TCPA: (40.638950, -73.781430, 3020.0 m)
+[ALERT] Conflict detected: TCPA=13.5 s, horiz=1902.2 m, vert=30.0 m
+  Flight A pos at TCPA: (40.645700, -73.771266, 2950.0 m)
+  Flight B pos at TCPA: (40.628941, -73.766745, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.1 s, horiz=109.2 m, vert=60.0 m
+  Flight A pos at TCPA: (40.648424, -73.774856, 2950.0 m)
+  Flight B pos at TCPA: (40.647984, -73.773698, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=21.7 m, vert=40.0 m
+  Flight A pos at TCPA: (40.647763, -73.773985, 2950.0 m)
+  Flight B pos at TCPA: (40.647672, -73.774212, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.7 s, horiz=771.6 m, vert=80.0 m
+  Flight A pos at TCPA: (40.651907, -73.779446, 2950.0 m)
+  Flight B pos at TCPA: (40.645097, -73.781202, 3030.0 m)
+[ALERT] Conflict detected: TCPA=15.2 s, horiz=866.7 m, vert=95.0 m
+  Flight A pos at TCPA: (40.644332, -73.769463, 2950.0 m)
+  Flight B pos at TCPA: (40.641988, -73.759667, 3045.0 m)
+[ALERT] Conflict detected: TCPA=6.3 s, horiz=314.3 m, vert=55.0 m
+  Flight A pos at TCPA: (40.651470, -73.778870, 2950.0 m)
+  Flight B pos at TCPA: (40.652292, -73.775305, 3005.0 m)
+[ALERT] Conflict detected: TCPA=6.8 s, horiz=975.4 m, vert=40.0 m
+  Flight A pos at TCPA: (40.633786, -73.774624, 3020.0 m)
+  Flight B pos at TCPA: (40.635902, -73.763405, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=1312.7 m, vert=10.0 m
+  Flight A pos at TCPA: (40.637241, -73.779177, 3020.0 m)
+  Flight B pos at TCPA: (40.647905, -73.772501, 3010.0 m)
+[ALERT] Conflict detected: TCPA=1.0 s, horiz=964.0 m, vert=30.0 m
+  Flight A pos at TCPA: (40.628873, -73.768150, 3020.0 m)
+  Flight B pos at TCPA: (40.637098, -73.771755, 2990.0 m)
+[ALERT] Conflict detected: TCPA=13.8 s, horiz=952.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639736, -73.782465, 3020.0 m)
+  Flight B pos at TCPA: (40.641714, -73.793449, 3030.0 m)
+[ALERT] Conflict detected: TCPA=6.9 s, horiz=761.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.633857, -73.774717, 3020.0 m)
+  Flight B pos at TCPA: (40.640355, -73.771871, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.2 s, horiz=2051.8 m, vert=15.0 m
+  Flight A pos at TCPA: (40.629909, -73.769516, 3020.0 m)
+  Flight B pos at TCPA: (40.647608, -73.776394, 3005.0 m)
+[ALERT] Conflict detected: TCPA=8.7 s, horiz=1850.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.633953, -73.764341, 2980.0 m)
+  Flight B pos at TCPA: (40.648126, -73.775832, 3010.0 m)
+[ALERT] Conflict detected: TCPA=3.7 s, horiz=896.3 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639187, -73.761829, 2980.0 m)
+  Flight B pos at TCPA: (40.639912, -73.772409, 2990.0 m)
+[ALERT] Conflict detected: TCPA=7.9 s, horiz=842.3 m, vert=65.0 m
+  Flight A pos at TCPA: (40.634729, -73.763968, 2980.0 m)
+  Flight B pos at TCPA: (40.640560, -73.770339, 3045.0 m)
+[ALERT] Conflict detected: TCPA=0.6 s, horiz=1443.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.642372, -73.760301, 2980.0 m)
+  Flight B pos at TCPA: (40.645699, -73.776838, 3005.0 m)
+[ALERT] Conflict detected: TCPA=10.4 s, horiz=117.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.647950, -73.773178, 3010.0 m)
+  Flight B pos at TCPA: (40.647156, -73.774092, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=355.8 m, vert=20.0 m
+  Flight A pos at TCPA: (40.648471, -73.781038, 3010.0 m)
+  Flight B pos at TCPA: (40.645302, -73.780461, 3030.0 m)
+[ALERT] Conflict detected: TCPA=35.2 s, horiz=453.0 m, vert=35.0 m
+  Flight A pos at TCPA: (40.645448, -73.735488, 3010.0 m)
+  Flight B pos at TCPA: (40.645936, -73.730158, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.5 s, horiz=542.9 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648447, -73.780665, 3010.0 m)
+  Flight B pos at TCPA: (40.651377, -73.775518, 3005.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=765.1 m, vert=40.0 m
+  Flight A pos at TCPA: (40.641579, -73.772796, 2990.0 m)
+  Flight B pos at TCPA: (40.645315, -73.780412, 3030.0 m)
+[ALERT] Conflict detected: TCPA=5.3 s, horiz=215.8 m, vert=55.0 m
+  Flight A pos at TCPA: (40.641651, -73.772813, 2990.0 m)
+  Flight B pos at TCPA: (40.640039, -73.774236, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.0 s, horiz=1079.6 m, vert=15.0 m
+  Flight A pos at TCPA: (40.641396, -73.772754, 2990.0 m)
+  Flight B pos at TCPA: (40.650856, -73.775639, 3005.0 m)
+[ALERT] Conflict detected: TCPA=3.9 s, horiz=702.0 m, vert=15.0 m
+  Flight A pos at TCPA: (40.645862, -73.778433, 3030.0 m)
+  Flight B pos at TCPA: (40.639769, -73.776252, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.0 s, horiz=107.1 m, vert=25.0 m
+  Flight A pos at TCPA: (40.646671, -73.775503, 3030.0 m)
+  Flight B pos at TCPA: (40.647298, -73.776466, 3005.0 m)
+Iteration 1: 0.000688 seconds
+[ALERT] Conflict detected: TCPA=11.2 s, horiz=453.6 m, vert=50.0 m
+  Flight A pos at TCPA: (40.642834, -73.780081, 3000.0 m)
+  Flight B pos at TCPA: (40.639949, -73.776279, 3050.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=515.3 m, vert=50.0 m
+  Flight A pos at TCPA: (40.645318, -73.776807, 3000.0 m)
+  Flight B pos at TCPA: (40.649951, -73.776869, 2950.0 m)
+[ALERT] Conflict detected: TCPA=14.4 s, horiz=32.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.640233, -73.783509, 3000.0 m)
+  Flight B pos at TCPA: (40.640238, -73.783127, 3020.0 m)
+[ALERT] Conflict detected: TCPA=7.6 s, horiz=292.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645759, -73.776226, 3000.0 m)
+  Flight B pos at TCPA: (40.648231, -73.777412, 3010.0 m)
+[ALERT] Conflict detected: TCPA=8.0 s, horiz=282.1 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645418, -73.776675, 3000.0 m)
+  Flight B pos at TCPA: (40.644616, -73.773502, 2990.0 m)
+[ALERT] Conflict detected: TCPA=2.4 s, horiz=612.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.650028, -73.770599, 3000.0 m)
+  Flight B pos at TCPA: (40.646489, -73.776161, 3030.0 m)
+[ALERT] Conflict detected: TCPA=7.1 s, horiz=731.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.646216, -73.775623, 3000.0 m)
+  Flight B pos at TCPA: (40.640392, -73.771597, 3045.0 m)
+[ALERT] Conflict detected: TCPA=4.2 s, horiz=317.4 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648567, -73.772525, 3000.0 m)
+  Flight B pos at TCPA: (40.649877, -73.775867, 3005.0 m)
+[ALERT] Conflict detected: TCPA=15.9 s, horiz=204.1 m, vert=100.0 m
+  Flight A pos at TCPA: (40.643828, -73.771168, 3050.0 m)
+  Flight B pos at TCPA: (40.643791, -73.768750, 2950.0 m)
+[ALERT] Conflict detected: TCPA=9.7 s, horiz=271.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.638728, -73.777889, 3050.0 m)
+  Flight B pos at TCPA: (40.636287, -73.777921, 3020.0 m)
+[ALERT] Conflict detected: TCPA=9.9 s, horiz=1277.9 m, vert=70.0 m
+  Flight A pos at TCPA: (40.638882, -73.777687, 3050.0 m)
+  Flight B pos at TCPA: (40.632642, -73.764970, 2980.0 m)
+[ALERT] Conflict detected: TCPA=17.7 s, horiz=627.0 m, vert=40.0 m
+  Flight A pos at TCPA: (40.645396, -73.769101, 3050.0 m)
+  Flight B pos at TCPA: (40.647212, -73.762065, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=910.0 m, vert=60.0 m
+  Flight A pos at TCPA: (40.639678, -73.776637, 3050.0 m)
+  Flight B pos at TCPA: (40.647652, -73.774207, 2990.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=864.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.637473, -73.779543, 3050.0 m)
+  Flight B pos at TCPA: (40.644045, -73.785009, 3030.0 m)
+[ALERT] Conflict detected: TCPA=8.1 s, horiz=887.3 m, vert=5.0 m
+  Flight A pos at TCPA: (40.637368, -73.779682, 3050.0 m)
+  Flight B pos at TCPA: (40.640597, -73.770065, 3045.0 m)
+[ALERT] Conflict detected: TCPA=1.6 s, horiz=1872.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.631963, -73.786805, 3050.0 m)
+  Flight B pos at TCPA: (40.646898, -73.776559, 3005.0 m)
+[ALERT] Conflict detected: TCPA=12.9 s, horiz=1137.1 m, vert=70.0 m
+  Flight A pos at TCPA: (40.646181, -73.771900, 2950.0 m)
+  Flight B pos at TCPA: (40.638950, -73.781430, 3020.0 m)
+[ALERT] Conflict detected: TCPA=13.5 s, horiz=1902.2 m, vert=30.0 m
+  Flight A pos at TCPA: (40.645700, -73.771266, 2950.0 m)
+  Flight B pos at TCPA: (40.628941, -73.766745, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.1 s, horiz=109.2 m, vert=60.0 m
+  Flight A pos at TCPA: (40.648424, -73.774856, 2950.0 m)
+  Flight B pos at TCPA: (40.647984, -73.773698, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=21.7 m, vert=40.0 m
+  Flight A pos at TCPA: (40.647763, -73.773985, 2950.0 m)
+  Flight B pos at TCPA: (40.647672, -73.774212, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.7 s, horiz=771.6 m, vert=80.0 m
+  Flight A pos at TCPA: (40.651907, -73.779446, 2950.0 m)
+  Flight B pos at TCPA: (40.645097, -73.781202, 3030.0 m)
+[ALERT] Conflict detected: TCPA=15.2 s, horiz=866.7 m, vert=95.0 m
+  Flight A pos at TCPA: (40.644332, -73.769463, 2950.0 m)
+  Flight B pos at TCPA: (40.641988, -73.759667, 3045.0 m)
+[ALERT] Conflict detected: TCPA=6.3 s, horiz=314.3 m, vert=55.0 m
+  Flight A pos at TCPA: (40.651470, -73.778870, 2950.0 m)
+  Flight B pos at TCPA: (40.652292, -73.775305, 3005.0 m)
+[ALERT] Conflict detected: TCPA=6.8 s, horiz=975.4 m, vert=40.0 m
+  Flight A pos at TCPA: (40.633786, -73.774624, 3020.0 m)
+  Flight B pos at TCPA: (40.635902, -73.763405, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=1312.7 m, vert=10.0 m
+  Flight A pos at TCPA: (40.637241, -73.779177, 3020.0 m)
+  Flight B pos at TCPA: (40.647905, -73.772501, 3010.0 m)
+[ALERT] Conflict detected: TCPA=1.0 s, horiz=964.0 m, vert=30.0 m
+  Flight A pos at TCPA: (40.628873, -73.768150, 3020.0 m)
+  Flight B pos at TCPA: (40.637098, -73.771755, 2990.0 m)
+[ALERT] Conflict detected: TCPA=13.8 s, horiz=952.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639736, -73.782465, 3020.0 m)
+  Flight B pos at TCPA: (40.641714, -73.793449, 3030.0 m)
+[ALERT] Conflict detected: TCPA=6.9 s, horiz=761.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.633857, -73.774717, 3020.0 m)
+  Flight B pos at TCPA: (40.640355, -73.771871, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.2 s, horiz=2051.8 m, vert=15.0 m
+  Flight A pos at TCPA: (40.629909, -73.769516, 3020.0 m)
+  Flight B pos at TCPA: (40.647608, -73.776394, 3005.0 m)
+[ALERT] Conflict detected: TCPA=8.7 s, horiz=1850.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.633953, -73.764341, 2980.0 m)
+  Flight B pos at TCPA: (40.648126, -73.775832, 3010.0 m)
+[ALERT] Conflict detected: TCPA=3.7 s, horiz=896.3 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639187, -73.761829, 2980.0 m)
+  Flight B pos at TCPA: (40.639912, -73.772409, 2990.0 m)
+[ALERT] Conflict detected: TCPA=7.9 s, horiz=842.3 m, vert=65.0 m
+  Flight A pos at TCPA: (40.634729, -73.763968, 2980.0 m)
+  Flight B pos at TCPA: (40.640560, -73.770339, 3045.0 m)
+[ALERT] Conflict detected: TCPA=0.6 s, horiz=1443.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.642372, -73.760301, 2980.0 m)
+  Flight B pos at TCPA: (40.645699, -73.776838, 3005.0 m)
+[ALERT] Conflict detected: TCPA=10.4 s, horiz=117.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.647950, -73.773178, 3010.0 m)
+  Flight B pos at TCPA: (40.647156, -73.774092, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=355.8 m, vert=20.0 m
+  Flight A pos at TCPA: (40.648471, -73.781038, 3010.0 m)
+  Flight B pos at TCPA: (40.645302, -73.780461, 3030.0 m)
+[ALERT] Conflict detected: TCPA=35.2 s, horiz=453.0 m, vert=35.0 m
+  Flight A pos at TCPA: (40.645448, -73.735488, 3010.0 m)
+  Flight B pos at TCPA: (40.645936, -73.730158, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.5 s, horiz=542.9 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648447, -73.780665, 3010.0 m)
+  Flight B pos at TCPA: (40.651377, -73.775518, 3005.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=765.1 m, vert=40.0 m
+  Flight A pos at TCPA: (40.641579, -73.772796, 2990.0 m)
+  Flight B pos at TCPA: (40.645315, -73.780412, 3030.0 m)
+[ALERT] Conflict detected: TCPA=5.3 s, horiz=215.8 m, vert=55.0 m
+  Flight A pos at TCPA: (40.641651, -73.772813, 2990.0 m)
+  Flight B pos at TCPA: (40.640039, -73.774236, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.0 s, horiz=1079.6 m, vert=15.0 m
+  Flight A pos at TCPA: (40.641396, -73.772754, 2990.0 m)
+  Flight B pos at TCPA: (40.650856, -73.775639, 3005.0 m)
+[ALERT] Conflict detected: TCPA=3.9 s, horiz=702.0 m, vert=15.0 m
+  Flight A pos at TCPA: (40.645862, -73.778433, 3030.0 m)
+  Flight B pos at TCPA: (40.639769, -73.776252, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.0 s, horiz=107.1 m, vert=25.0 m
+  Flight A pos at TCPA: (40.646671, -73.775503, 3030.0 m)
+  Flight B pos at TCPA: (40.647298, -73.776466, 3005.0 m)
+Iteration 2: 0.000736 seconds
+Iteration 3: 0.000229 seconds
+[ALERT] Conflict detected: TCPA=11.2 s, horiz=453.6 m, vert=50.0 m
+  Flight A pos at TCPA: (40.642834, -73.780081, 3000.0 m)
+  Flight B pos at TCPA: (40.639949, -73.776279, 3050.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=515.3 m, vert=50.0 m
+  Flight A pos at TCPA: (40.645318, -73.776807, 3000.0 m)
+  Flight B pos at TCPA: (40.649951, -73.776869, 2950.0 m)
+[ALERT] Conflict detected: TCPA=14.4 s, horiz=32.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.640233, -73.783509, 3000.0 m)
+  Flight B pos at TCPA: (40.640238, -73.783127, 3020.0 m)
+[ALERT] Conflict detected: TCPA=7.6 s, horiz=292.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645759, -73.776226, 3000.0 m)
+  Flight B pos at TCPA: (40.648231, -73.777412, 3010.0 m)
+[ALERT] Conflict detected: TCPA=8.0 s, horiz=282.1 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645418, -73.776675, 3000.0 m)
+  Flight B pos at TCPA: (40.644616, -73.773502, 2990.0 m)
+[ALERT] Conflict detected: TCPA=2.4 s, horiz=612.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.650028, -73.770599, 3000.0 m)
+  Flight B pos at TCPA: (40.646489, -73.776161, 3030.0 m)
+[ALERT] Conflict detected: TCPA=7.1 s, horiz=731.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.646216, -73.775623, 3000.0 m)
+  Flight B pos at TCPA: (40.640392, -73.771597, 3045.0 m)
+[ALERT] Conflict detected: TCPA=4.2 s, horiz=317.4 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648567, -73.772525, 3000.0 m)
+  Flight B pos at TCPA: (40.649877, -73.775867, 3005.0 m)
+[ALERT] Conflict detected: TCPA=15.9 s, horiz=204.1 m, vert=100.0 m
+  Flight A pos at TCPA: (40.643828, -73.771168, 3050.0 m)
+  Flight B pos at TCPA: (40.643791, -73.768750, 2950.0 m)
+[ALERT] Conflict detected: TCPA=9.7 s, horiz=271.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.638728, -73.777889, 3050.0 m)
+  Flight B pos at TCPA: (40.636287, -73.777921, 3020.0 m)
+[ALERT] Conflict detected: TCPA=9.9 s, horiz=1277.9 m, vert=70.0 m
+  Flight A pos at TCPA: (40.638882, -73.777687, 3050.0 m)
+  Flight B pos at TCPA: (40.632642, -73.764970, 2980.0 m)
+[ALERT] Conflict detected: TCPA=17.7 s, horiz=627.0 m, vert=40.0 m
+  Flight A pos at TCPA: (40.645396, -73.769101, 3050.0 m)
+  Flight B pos at TCPA: (40.647212, -73.762065, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=910.0 m, vert=60.0 m
+  Flight A pos at TCPA: (40.639678, -73.776637, 3050.0 m)
+  Flight B pos at TCPA: (40.647652, -73.774207, 2990.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=864.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.637473, -73.779543, 3050.0 m)
+  Flight B pos at TCPA: (40.644045, -73.785009, 3030.0 m)
+[ALERT] Conflict detected: TCPA=8.1 s, horiz=887.3 m, vert=5.0 m
+  Flight A pos at TCPA: (40.637368, -73.779682, 3050.0 m)
+  Flight B pos at TCPA: (40.640597, -73.770065, 3045.0 m)
+[ALERT] Conflict detected: TCPA=1.6 s, horiz=1872.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.631963, -73.786805, 3050.0 m)
+  Flight B pos at TCPA: (40.646898, -73.776559, 3005.0 m)
+[ALERT] Conflict detected: TCPA=12.9 s, horiz=1137.1 m, vert=70.0 m
+  Flight A pos at TCPA: (40.646181, -73.771900, 2950.0 m)
+  Flight B pos at TCPA: (40.638950, -73.781430, 3020.0 m)
+[ALERT] Conflict detected: TCPA=13.5 s, horiz=1902.2 m, vert=30.0 m
+  Flight A pos at TCPA: (40.645700, -73.771266, 2950.0 m)
+  Flight B pos at TCPA: (40.628941, -73.766745, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.1 s, horiz=109.2 m, vert=60.0 m
+  Flight A pos at TCPA: (40.648424, -73.774856, 2950.0 m)
+  Flight B pos at TCPA: (40.647984, -73.773698, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=21.7 m, vert=40.0 m
+  Flight A pos at TCPA: (40.647763, -73.773985, 2950.0 m)
+  Flight B pos at TCPA: (40.647672, -73.774212, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.7 s, horiz=771.6 m, vert=80.0 m
+  Flight A pos at TCPA: (40.651907, -73.779446, 2950.0 m)
+  Flight B pos at TCPA: (40.645097, -73.781202, 3030.0 m)
+[ALERT] Conflict detected: TCPA=15.2 s, horiz=866.7 m, vert=95.0 m
+  Flight A pos at TCPA: (40.644332, -73.769463, 2950.0 m)
+  Flight B pos at TCPA: (40.641988, -73.759667, 3045.0 m)
+[ALERT] Conflict detected: TCPA=6.3 s, horiz=314.3 m, vert=55.0 m
+  Flight A pos at TCPA: (40.651470, -73.778870, 2950.0 m)
+  Flight B pos at TCPA: (40.652292, -73.775305, 3005.0 m)
+[ALERT] Conflict detected: TCPA=6.8 s, horiz=975.4 m, vert=40.0 m
+  Flight A pos at TCPA: (40.633786, -73.774624, 3020.0 m)
+  Flight B pos at TCPA: (40.635902, -73.763405, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=1312.7 m, vert=10.0 m
+  Flight A pos at TCPA: (40.637241, -73.779177, 3020.0 m)
+  Flight B pos at TCPA: (40.647905, -73.772501, 3010.0 m)
+[ALERT] Conflict detected: TCPA=1.0 s, horiz=964.0 m, vert=30.0 m
+  Flight A pos at TCPA: (40.628873, -73.768150, 3020.0 m)
+  Flight B pos at TCPA: (40.637098, -73.771755, 2990.0 m)
+[ALERT] Conflict detected: TCPA=13.8 s, horiz=952.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639736, -73.782465, 3020.0 m)
+  Flight B pos at TCPA: (40.641714, -73.793449, 3030.0 m)
+[ALERT] Conflict detected: TCPA=6.9 s, horiz=761.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.633857, -73.774717, 3020.0 m)
+  Flight B pos at TCPA: (40.640355, -73.771871, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.2 s, horiz=2051.8 m, vert=15.0 m
+  Flight A pos at TCPA: (40.629909, -73.769516, 3020.0 m)
+  Flight B pos at TCPA: (40.647608, -73.776394, 3005.0 m)
+[ALERT] Conflict detected: TCPA=8.7 s, horiz=1850.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.633953, -73.764341, 2980.0 m)
+  Flight B pos at TCPA: (40.648126, -73.775832, 3010.0 m)
+[ALERT] Conflict detected: TCPA=3.7 s, horiz=896.3 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639187, -73.761829, 2980.0 m)
+  Flight B pos at TCPA: (40.639912, -73.772409, 2990.0 m)
+[ALERT] Conflict detected: TCPA=7.9 s, horiz=842.3 m, vert=65.0 m
+  Flight A pos at TCPA: (40.634729, -73.763968, 2980.0 m)
+  Flight B pos at TCPA: (40.640560, -73.770339, 3045.0 m)
+[ALERT] Conflict detected: TCPA=0.6 s, horiz=1443.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.642372, -73.760301, 2980.0 m)
+  Flight B pos at TCPA: (40.645699, -73.776838, 3005.0 m)
+[ALERT] Conflict detected: TCPA=10.4 s, horiz=117.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.647950, -73.773178, 3010.0 m)
+  Flight B pos at TCPA: (40.647156, -73.774092, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=355.8 m, vert=20.0 m
+  Flight A pos at TCPA: (40.648471, -73.781038, 3010.0 m)
+  Flight B pos at TCPA: (40.645302, -73.780461, 3030.0 m)
+[ALERT] Conflict detected: TCPA=35.2 s, horiz=453.0 m, vert=35.0 m
+  Flight A pos at TCPA: (40.645448, -73.735488, 3010.0 m)
+  Flight B pos at TCPA: (40.645936, -73.730158, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.5 s, horiz=542.9 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648447, -73.780665, 3010.0 m)
+  Flight B pos at TCPA: (40.651377, -73.775518, 3005.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=765.1 m, vert=40.0 m
+  Flight A pos at TCPA: (40.641579, -73.772796, 2990.0 m)
+  Flight B pos at TCPA: (40.645315, -73.780412, 3030.0 m)
+[ALERT] Conflict detected: TCPA=5.3 s, horiz=215.8 m, vert=55.0 m
+  Flight A pos at TCPA: (40.641651, -73.772813, 2990.0 m)
+  Flight B pos at TCPA: (40.640039, -73.774236, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.0 s, horiz=1079.6 m, vert=15.0 m
+  Flight A pos at TCPA: (40.641396, -73.772754, 2990.0 m)
+  Flight B pos at TCPA: (40.650856, -73.775639, 3005.0 m)
+[ALERT] Conflict detected: TCPA=3.9 s, horiz=702.0 m, vert=15.0 m
+  Flight A pos at TCPA: (40.645862, -73.778433, 3030.0 m)
+  Flight B pos at TCPA: (40.639769, -73.776252, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.0 s, horiz=107.1 m, vert=25.0 m
+  Flight A pos at TCPA: (40.646671, -73.775503, 3030.0 m)
+  Flight B pos at TCPA: (40.647298, -73.776466, 3005.0 m)
+[ALERT] Conflict detected: TCPA=11.2 s, horiz=453.6 m, vert=50.0 m
+  Flight A pos at TCPA: (40.642834, -73.780081, 3000.0 m)
+  Flight B pos at TCPA: (40.639949, -73.776279, 3050.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=515.3 m, vert=50.0 m
+  Flight A pos at TCPA: (40.645318, -73.776807, 3000.0 m)
+  Flight B pos at TCPA: (40.649951, -73.776869, 2950.0 m)
+[ALERT] Conflict detected: TCPA=14.4 s, horiz=32.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.640233, -73.783509, 3000.0 m)
+  Flight B pos at TCPA: (40.640238, -73.783127, 3020.0 m)
+[ALERT] Conflict detected: TCPA=7.6 s, horiz=292.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645759, -73.776226, 3000.0 m)
+  Flight B pos at TCPA: (40.648231, -73.777412, 3010.0 m)
+[ALERT] Conflict detected: TCPA=8.0 s, horiz=282.1 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645418, -73.776675, 3000.0 m)
+  Flight B pos at TCPA: (40.644616, -73.773502, 2990.0 m)
+[ALERT] Conflict detected: TCPA=2.4 s, horiz=612.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.650028, -73.770599, 3000.0 m)
+  Flight B pos at TCPA: (40.646489, -73.776161, 3030.0 m)
+[ALERT] Conflict detected: TCPA=7.1 s, horiz=731.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.646216, -73.775623, 3000.0 m)
+  Flight B pos at TCPA: (40.640392, -73.771597, 3045.0 m)
+[ALERT] Conflict detected: TCPA=4.2 s, horiz=317.4 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648567, -73.772525, 3000.0 m)
+  Flight B pos at TCPA: (40.649877, -73.775867, 3005.0 m)
+[ALERT] Conflict detected: TCPA=15.9 s, horiz=204.1 m, vert=100.0 m
+  Flight A pos at TCPA: (40.643828, -73.771168, 3050.0 m)
+  Flight B pos at TCPA: (40.643791, -73.768750, 2950.0 m)
+[ALERT] Conflict detected: TCPA=9.7 s, horiz=271.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.638728, -73.777889, 3050.0 m)
+  Flight B pos at TCPA: (40.636287, -73.777921, 3020.0 m)
+[ALERT] Conflict detected: TCPA=9.9 s, horiz=1277.9 m, vert=70.0 m
+  Flight A pos at TCPA: (40.638882, -73.777687, 3050.0 m)
+  Flight B pos at TCPA: (40.632642, -73.764970, 2980.0 m)
+[ALERT] Conflict detected: TCPA=17.7 s, horiz=627.0 m, vert=40.0 m
+  Flight A pos at TCPA: (40.645396, -73.769101, 3050.0 m)
+  Flight B pos at TCPA: (40.647212, -73.762065, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=910.0 m, vert=60.0 m
+  Flight A pos at TCPA: (40.639678, -73.776637, 3050.0 m)
+  Flight B pos at TCPA: (40.647652, -73.774207, 2990.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=864.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.637473, -73.779543, 3050.0 m)
+  Flight B pos at TCPA: (40.644045, -73.785009, 3030.0 m)
+[ALERT] Conflict detected: TCPA=8.1 s, horiz=887.3 m, vert=5.0 m
+  Flight A pos at TCPA: (40.637368, -73.779682, 3050.0 m)
+  Flight B pos at TCPA: (40.640597, -73.770065, 3045.0 m)
+[ALERT] Conflict detected: TCPA=1.6 s, horiz=1872.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.631963, -73.786805, 3050.0 m)
+  Flight B pos at TCPA: (40.646898, -73.776559, 3005.0 m)
+[ALERT] Conflict detected: TCPA=12.9 s, horiz=1137.1 m, vert=70.0 m
+  Flight A pos at TCPA: (40.646181, -73.771900, 2950.0 m)
+  Flight B pos at TCPA: (40.638950, -73.781430, 3020.0 m)
+[ALERT] Conflict detected: TCPA=13.5 s, horiz=1902.2 m, vert=30.0 m
+  Flight A pos at TCPA: (40.645700, -73.771266, 2950.0 m)
+  Flight B pos at TCPA: (40.628941, -73.766745, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.1 s, horiz=109.2 m, vert=60.0 m
+  Flight A pos at TCPA: (40.648424, -73.774856, 2950.0 m)
+  Flight B pos at TCPA: (40.647984, -73.773698, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=21.7 m, vert=40.0 m
+  Flight A pos at TCPA: (40.647763, -73.773985, 2950.0 m)
+  Flight B pos at TCPA: (40.647672, -73.774212, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.7 s, horiz=771.6 m, vert=80.0 m
+  Flight A pos at TCPA: (40.651907, -73.779446, 2950.0 m)
+  Flight B pos at TCPA: (40.645097, -73.781202, 3030.0 m)
+[ALERT] Conflict detected: TCPA=15.2 s, horiz=866.7 m, vert=95.0 m
+  Flight A pos at TCPA: (40.644332, -73.769463, 2950.0 m)
+  Flight B pos at TCPA: (40.641988, -73.759667, 3045.0 m)
+[ALERT] Conflict detected: TCPA=6.3 s, horiz=314.3 m, vert=55.0 m
+  Flight A pos at TCPA: (40.651470, -73.778870, 2950.0 m)
+  Flight B pos at TCPA: (40.652292, -73.775305, 3005.0 m)
+[ALERT] Conflict detected: TCPA=6.8 s, horiz=975.4 m, vert=40.0 m
+  Flight A pos at TCPA: (40.633786, -73.774624, 3020.0 m)
+  Flight B pos at TCPA: (40.635902, -73.763405, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=1312.7 m, vert=10.0 m
+  Flight A pos at TCPA: (40.637241, -73.779177, 3020.0 m)
+  Flight B pos at TCPA: (40.647905, -73.772501, 3010.0 m)
+[ALERT] Conflict detected: TCPA=1.0 s, horiz=964.0 m, vert=30.0 m
+  Flight A pos at TCPA: (40.628873, -73.768150, 3020.0 m)
+  Flight B pos at TCPA: (40.637098, -73.771755, 2990.0 m)
+[ALERT] Conflict detected: TCPA=13.8 s, horiz=952.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639736, -73.782465, 3020.0 m)
+  Flight B pos at TCPA: (40.641714, -73.793449, 3030.0 m)
+[ALERT] Conflict detected: TCPA=6.9 s, horiz=761.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.633857, -73.774717, 3020.0 m)
+  Flight B pos at TCPA: (40.640355, -73.771871, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.2 s, horiz=2051.8 m, vert=15.0 m
+  Flight A pos at TCPA: (40.629909, -73.769516, 3020.0 m)
+  Flight B pos at TCPA: (40.647608, -73.776394, 3005.0 m)
+[ALERT] Conflict detected: TCPA=8.7 s, horiz=1850.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.633953, -73.764341, 2980.0 m)
+  Flight B pos at TCPA: (40.648126, -73.775832, 3010.0 m)
+[ALERT] Conflict detected: TCPA=3.7 s, horiz=896.3 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639187, -73.761829, 2980.0 m)
+  Flight B pos at TCPA: (40.639912, -73.772409, 2990.0 m)
+[ALERT] Conflict detected: TCPA=7.9 s, horiz=842.3 m, vert=65.0 m
+  Flight A pos at TCPA: (40.634729, -73.763968, 2980.0 m)
+  Flight B pos at TCPA: (40.640560, -73.770339, 3045.0 m)
+[ALERT] Conflict detected: TCPA=0.6 s, horiz=1443.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.642372, -73.760301, 2980.0 m)
+  Flight B pos at TCPA: (40.645699, -73.776838, 3005.0 m)
+[ALERT] Conflict detected: TCPA=10.4 s, horiz=117.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.647950, -73.773178, 3010.0 m)
+  Flight B pos at TCPA: (40.647156, -73.774092, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=355.8 m, vert=20.0 m
+  Flight A pos at TCPA: (40.648471, -73.781038, 3010.0 m)
+  Flight B pos at TCPA: (40.645302, -73.780461, 3030.0 m)
+[ALERT] Conflict detected: TCPA=35.2 s, horiz=453.0 m, vert=35.0 m
+  Flight A pos at TCPA: (40.645448, -73.735488, 3010.0 m)
+  Flight B pos at TCPA: (40.645936, -73.730158, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.5 s, horiz=542.9 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648447, -73.780665, 3010.0 m)
+  Flight B pos at TCPA: (40.651377, -73.775518, 3005.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=765.1 m, vert=40.0 m
+  Flight A pos at TCPA: (40.641579, -73.772796, 2990.0 m)
+  Flight B pos at TCPA: (40.645315, -73.780412, 3030.0 m)
+[ALERT] Conflict detected: TCPA=5.3 s, horiz=215.8 m, vert=55.0 m
+  Flight A pos at TCPA: (40.641651, -73.772813, 2990.0 m)
+  Flight B pos at TCPA: (40.640039, -73.774236, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.0 s, horiz=1079.6 m, vert=15.0 m
+  Flight A pos at TCPA: (40.641396, -73.772754, 2990.0 m)
+  Flight B pos at TCPA: (40.650856, -73.775639, 3005.0 m)
+[ALERT] Conflict detected: TCPA=3.9 s, horiz=702.0 m, vert=15.0 m
+  Flight A pos at TCPA: (40.645862, -73.778433, 3030.0 m)
+  Flight B pos at TCPA: (40.639769, -73.776252, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.0 s, horiz=107.1 m, vert=25.0 m
+  Flight A pos at TCPA: (40.646671, -73.775503, 3030.0 m)
+  Flight B pos at TCPA: (40.647298, -73.776466, 3005.0 m)
+Iteration 4: 0.000760 seconds
+[ALERT] Conflict detected: TCPA=11.2 s, horiz=453.6 m, vert=50.0 m
+  Flight A pos at TCPA: (40.642834, -73.780081, 3000.0 m)
+  Flight B pos at TCPA: (40.639949, -73.776279, 3050.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=515.3 m, vert=50.0 m
+  Flight A pos at TCPA: (40.645318, -73.776807, 3000.0 m)
+  Flight B pos at TCPA: (40.649951, -73.776869, 2950.0 m)
+[ALERT] Conflict detected: TCPA=14.4 s, horiz=32.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.640233, -73.783509, 3000.0 m)
+  Flight B pos at TCPA: (40.640238, -73.783127, 3020.0 m)
+[ALERT] Conflict detected: TCPA=7.6 s, horiz=292.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645759, -73.776226, 3000.0 m)
+  Flight B pos at TCPA: (40.648231, -73.777412, 3010.0 m)
+[ALERT] Conflict detected: TCPA=8.0 s, horiz=282.1 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645418, -73.776675, 3000.0 m)
+  Flight B pos at TCPA: (40.644616, -73.773502, 2990.0 m)
+[ALERT] Conflict detected: TCPA=2.4 s, horiz=612.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.650028, -73.770599, 3000.0 m)
+  Flight B pos at TCPA: (40.646489, -73.776161, 3030.0 m)
+[ALERT] Conflict detected: TCPA=7.1 s, horiz=731.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.646216, -73.775623, 3000.0 m)
+  Flight B pos at TCPA: (40.640392, -73.771597, 3045.0 m)
+[ALERT] Conflict detected: TCPA=4.2 s, horiz=317.4 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648567, -73.772525, 3000.0 m)
+  Flight B pos at TCPA: (40.649877, -73.775867, 3005.0 m)
+[ALERT] Conflict detected: TCPA=15.9 s, horiz=204.1 m, vert=100.0 m
+  Flight A pos at TCPA: (40.643828, -73.771168, 3050.0 m)
+  Flight B pos at TCPA: (40.643791, -73.768750, 2950.0 m)
+[ALERT] Conflict detected: TCPA=9.7 s, horiz=271.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.638728, -73.777889, 3050.0 m)
+  Flight B pos at TCPA: (40.636287, -73.777921, 3020.0 m)
+[ALERT] Conflict detected: TCPA=9.9 s, horiz=1277.9 m, vert=70.0 m
+  Flight A pos at TCPA: (40.638882, -73.777687, 3050.0 m)
+  Flight B pos at TCPA: (40.632642, -73.764970, 2980.0 m)
+[ALERT] Conflict detected: TCPA=17.7 s, horiz=627.0 m, vert=40.0 m
+  Flight A pos at TCPA: (40.645396, -73.769101, 3050.0 m)
+  Flight B pos at TCPA: (40.647212, -73.762065, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=910.0 m, vert=60.0 m
+  Flight A pos at TCPA: (40.639678, -73.776637, 3050.0 m)
+  Flight B pos at TCPA: (40.647652, -73.774207, 2990.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=864.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.637473, -73.779543, 3050.0 m)
+  Flight B pos at TCPA: (40.644045, -73.785009, 3030.0 m)
+[ALERT] Conflict detected: TCPA=8.1 s, horiz=887.3 m, vert=5.0 m
+  Flight A pos at TCPA: (40.637368, -73.779682, 3050.0 m)
+  Flight B pos at TCPA: (40.640597, -73.770065, 3045.0 m)
+[ALERT] Conflict detected: TCPA=1.6 s, horiz=1872.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.631963, -73.786805, 3050.0 m)
+  Flight B pos at TCPA: (40.646898, -73.776559, 3005.0 m)
+[ALERT] Conflict detected: TCPA=12.9 s, horiz=1137.1 m, vert=70.0 m
+  Flight A pos at TCPA: (40.646181, -73.771900, 2950.0 m)
+  Flight B pos at TCPA: (40.638950, -73.781430, 3020.0 m)
+[ALERT] Conflict detected: TCPA=13.5 s, horiz=1902.2 m, vert=30.0 m
+  Flight A pos at TCPA: (40.645700, -73.771266, 2950.0 m)
+  Flight B pos at TCPA: (40.628941, -73.766745, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.1 s, horiz=109.2 m, vert=60.0 m
+  Flight A pos at TCPA: (40.648424, -73.774856, 2950.0 m)
+  Flight B pos at TCPA: (40.647984, -73.773698, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=21.7 m, vert=40.0 m
+  Flight A pos at TCPA: (40.647763, -73.773985, 2950.0 m)
+  Flight B pos at TCPA: (40.647672, -73.774212, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.7 s, horiz=771.6 m, vert=80.0 m
+  Flight A pos at TCPA: (40.651907, -73.779446, 2950.0 m)
+  Flight B pos at TCPA: (40.645097, -73.781202, 3030.0 m)
+[ALERT] Conflict detected: TCPA=15.2 s, horiz=866.7 m, vert=95.0 m
+  Flight A pos at TCPA: (40.644332, -73.769463, 2950.0 m)
+  Flight B pos at TCPA: (40.641988, -73.759667, 3045.0 m)
+[ALERT] Conflict detected: TCPA=6.3 s, horiz=314.3 m, vert=55.0 m
+  Flight A pos at TCPA: (40.651470, -73.778870, 2950.0 m)
+  Flight B pos at TCPA: (40.652292, -73.775305, 3005.0 m)
+[ALERT] Conflict detected: TCPA=6.8 s, horiz=975.4 m, vert=40.0 m
+  Flight A pos at TCPA: (40.633786, -73.774624, 3020.0 m)
+  Flight B pos at TCPA: (40.635902, -73.763405, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=1312.7 m, vert=10.0 m
+  Flight A pos at TCPA: (40.637241, -73.779177, 3020.0 m)
+  Flight B pos at TCPA: (40.647905, -73.772501, 3010.0 m)
+[ALERT] Conflict detected: TCPA=1.0 s, horiz=964.0 m, vert=30.0 m
+  Flight A pos at TCPA: (40.628873, -73.768150, 3020.0 m)
+  Flight B pos at TCPA: (40.637098, -73.771755, 2990.0 m)
+[ALERT] Conflict detected: TCPA=13.8 s, horiz=952.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639736, -73.782465, 3020.0 m)
+  Flight B pos at TCPA: (40.641714, -73.793449, 3030.0 m)
+[ALERT] Conflict detected: TCPA=6.9 s, horiz=761.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.633857, -73.774717, 3020.0 m)
+  Flight B pos at TCPA: (40.640355, -73.771871, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.2 s, horiz=2051.8 m, vert=15.0 m
+  Flight A pos at TCPA: (40.629909, -73.769516, 3020.0 m)
+  Flight B pos at TCPA: (40.647608, -73.776394, 3005.0 m)
+[ALERT] Conflict detected: TCPA=8.7 s, horiz=1850.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.633953, -73.764341, 2980.0 m)
+  Flight B pos at TCPA: (40.648126, -73.775832, 3010.0 m)
+[ALERT] Conflict detected: TCPA=3.7 s, horiz=896.3 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639187, -73.761829, 2980.0 m)
+  Flight B pos at TCPA: (40.639912, -73.772409, 2990.0 m)
+[ALERT] Conflict detected: TCPA=7.9 s, horiz=842.3 m, vert=65.0 m
+  Flight A pos at TCPA: (40.634729, -73.763968, 2980.0 m)
+  Flight B pos at TCPA: (40.640560, -73.770339, 3045.0 m)
+[ALERT] Conflict detected: TCPA=0.6 s, horiz=1443.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.642372, -73.760301, 2980.0 m)
+  Flight B pos at TCPA: (40.645699, -73.776838, 3005.0 m)
+[ALERT] Conflict detected: TCPA=10.4 s, horiz=117.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.647950, -73.773178, 3010.0 m)
+  Flight B pos at TCPA: (40.647156, -73.774092, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=355.8 m, vert=20.0 m
+  Flight A pos at TCPA: (40.648471, -73.781038, 3010.0 m)
+  Flight B pos at TCPA: (40.645302, -73.780461, 3030.0 m)
+[ALERT] Conflict detected: TCPA=35.2 s, horiz=453.0 m, vert=35.0 m
+  Flight A pos at TCPA: (40.645448, -73.735488, 3010.0 m)
+  Flight B pos at TCPA: (40.645936, -73.730158, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.5 s, horiz=542.9 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648447, -73.780665, 3010.0 m)
+  Flight B pos at TCPA: (40.651377, -73.775518, 3005.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=765.1 m, vert=40.0 m
+  Flight A pos at TCPA: (40.641579, -73.772796, 2990.0 m)
+  Flight B pos at TCPA: (40.645315, -73.780412, 3030.0 m)
+[ALERT] Conflict detected: TCPA=5.3 s, horiz=215.8 m, vert=55.0 m
+  Flight A pos at TCPA: (40.641651, -73.772813, 2990.0 m)
+  Flight B pos at TCPA: (40.640039, -73.774236, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.0 s, horiz=1079.6 m, vert=15.0 m
+  Flight A pos at TCPA: (40.641396, -73.772754, 2990.0 m)
+  Flight B pos at TCPA: (40.650856, -73.775639, 3005.0 m)
+[ALERT] Conflict detected: TCPA=3.9 s, horiz=702.0 m, vert=15.0 m
+  Flight A pos at TCPA: (40.645862, -73.778433, 3030.0 m)
+  Flight B pos at TCPA: (40.639769, -73.776252, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.0 s, horiz=107.1 m, vert=25.0 m
+  Flight A pos at TCPA: (40.646671, -73.775503, 3030.0 m)
+  Flight B pos at TCPA: (40.647298, -73.776466, 3005.0 m)
+Iteration 5: 0.000367 seconds
+[ALERT] Conflict detected: TCPA=11.2 s, horiz=453.6 m, vert=50.0 m
+  Flight A pos at TCPA: (40.642834, -73.780081, 3000.0 m)
+  Flight B pos at TCPA: (40.639949, -73.776279, 3050.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=515.3 m, vert=50.0 m
+  Flight A pos at TCPA: (40.645318, -73.776807, 3000.0 m)
+  Flight B pos at TCPA: (40.649951, -73.776869, 2950.0 m)
+[ALERT] Conflict detected: TCPA=14.4 s, horiz=32.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.640233, -73.783509, 3000.0 m)
+  Flight B pos at TCPA: (40.640238, -73.783127, 3020.0 m)
+[ALERT] Conflict detected: TCPA=7.6 s, horiz=292.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645759, -73.776226, 3000.0 m)
+  Flight B pos at TCPA: (40.648231, -73.777412, 3010.0 m)
+[ALERT] Conflict detected: TCPA=8.0 s, horiz=282.1 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645418, -73.776675, 3000.0 m)
+  Flight B pos at TCPA: (40.644616, -73.773502, 2990.0 m)
+[ALERT] Conflict detected: TCPA=2.4 s, horiz=612.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.650028, -73.770599, 3000.0 m)
+  Flight B pos at TCPA: (40.646489, -73.776161, 3030.0 m)
+[ALERT] Conflict detected: TCPA=7.1 s, horiz=731.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.646216, -73.775623, 3000.0 m)
+  Flight B pos at TCPA: (40.640392, -73.771597, 3045.0 m)
+[ALERT] Conflict detected: TCPA=4.2 s, horiz=317.4 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648567, -73.772525, 3000.0 m)
+  Flight B pos at TCPA: (40.649877, -73.775867, 3005.0 m)
+[ALERT] Conflict detected: TCPA=15.9 s, horiz=204.1 m, vert=100.0 m
+  Flight A pos at TCPA: (40.643828, -73.771168, 3050.0 m)
+  Flight B pos at TCPA: (40.643791, -73.768750, 2950.0 m)
+[ALERT] Conflict detected: TCPA=9.7 s, horiz=271.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.638728, -73.777889, 3050.0 m)
+  Flight B pos at TCPA: (40.636287, -73.777921, 3020.0 m)
+[ALERT] Conflict detected: TCPA=9.9 s, horiz=1277.9 m, vert=70.0 m
+  Flight A pos at TCPA: (40.638882, -73.777687, 3050.0 m)
+  Flight B pos at TCPA: (40.632642, -73.764970, 2980.0 m)
+[ALERT] Conflict detected: TCPA=17.7 s, horiz=627.0 m, vert=40.0 m
+  Flight A pos at TCPA: (40.645396, -73.769101, 3050.0 m)
+  Flight B pos at TCPA: (40.647212, -73.762065, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=910.0 m, vert=60.0 m
+  Flight A pos at TCPA: (40.639678, -73.776637, 3050.0 m)
+  Flight B pos at TCPA: (40.647652, -73.774207, 2990.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=864.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.637473, -73.779543, 3050.0 m)
+  Flight B pos at TCPA: (40.644045, -73.785009, 3030.0 m)
+[ALERT] Conflict detected: TCPA=8.1 s, horiz=887.3 m, vert=5.0 m
+  Flight A pos at TCPA: (40.637368, -73.779682, 3050.0 m)
+  Flight B pos at TCPA: (40.640597, -73.770065, 3045.0 m)
+[ALERT] Conflict detected: TCPA=1.6 s, horiz=1872.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.631963, -73.786805, 3050.0 m)
+  Flight B pos at TCPA: (40.646898, -73.776559, 3005.0 m)
+[ALERT] Conflict detected: TCPA=12.9 s, horiz=1137.1 m, vert=70.0 m
+  Flight A pos at TCPA: (40.646181, -73.771900, 2950.0 m)
+  Flight B pos at TCPA: (40.638950, -73.781430, 3020.0 m)
+[ALERT] Conflict detected: TCPA=13.5 s, horiz=1902.2 m, vert=30.0 m
+  Flight A pos at TCPA: (40.645700, -73.771266, 2950.0 m)
+  Flight B pos at TCPA: (40.628941, -73.766745, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.1 s, horiz=109.2 m, vert=60.0 m
+  Flight A pos at TCPA: (40.648424, -73.774856, 2950.0 m)
+  Flight B pos at TCPA: (40.647984, -73.773698, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=21.7 m, vert=40.0 m
+  Flight A pos at TCPA: (40.647763, -73.773985, 2950.0 m)
+  Flight B pos at TCPA: (40.647672, -73.774212, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.7 s, horiz=771.6 m, vert=80.0 m
+  Flight A pos at TCPA: (40.651907, -73.779446, 2950.0 m)
+  Flight B pos at TCPA: (40.645097, -73.781202, 3030.0 m)
+[ALERT] Conflict detected: TCPA=15.2 s, horiz=866.7 m, vert=95.0 m
+  Flight A pos at TCPA: (40.644332, -73.769463, 2950.0 m)
+  Flight B pos at TCPA: (40.641988, -73.759667, 3045.0 m)
+[ALERT] Conflict detected: TCPA=6.3 s, horiz=314.3 m, vert=55.0 m
+  Flight A pos at TCPA: (40.651470, -73.778870, 2950.0 m)
+  Flight B pos at TCPA: (40.652292, -73.775305, 3005.0 m)
+[ALERT] Conflict detected: TCPA=6.8 s, horiz=975.4 m, vert=40.0 m
+  Flight A pos at TCPA: (40.633786, -73.774624, 3020.0 m)
+  Flight B pos at TCPA: (40.635902, -73.763405, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=1312.7 m, vert=10.0 m
+  Flight A pos at TCPA: (40.637241, -73.779177, 3020.0 m)
+  Flight B pos at TCPA: (40.647905, -73.772501, 3010.0 m)
+[ALERT] Conflict detected: TCPA=1.0 s, horiz=964.0 m, vert=30.0 m
+  Flight A pos at TCPA: (40.628873, -73.768150, 3020.0 m)
+  Flight B pos at TCPA: (40.637098, -73.771755, 2990.0 m)
+[ALERT] Conflict detected: TCPA=13.8 s, horiz=952.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639736, -73.782465, 3020.0 m)
+  Flight B pos at TCPA: (40.641714, -73.793449, 3030.0 m)
+[ALERT] Conflict detected: TCPA=6.9 s, horiz=761.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.633857, -73.774717, 3020.0 m)
+  Flight B pos at TCPA: (40.640355, -73.771871, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.2 s, horiz=2051.8 m, vert=15.0 m
+  Flight A pos at TCPA: (40.629909, -73.769516, 3020.0 m)
+  Flight B pos at TCPA: (40.647608, -73.776394, 3005.0 m)
+[ALERT] Conflict detected: TCPA=8.7 s, horiz=1850.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.633953, -73.764341, 2980.0 m)
+  Flight B pos at TCPA: (40.648126, -73.775832, 3010.0 m)
+[ALERT] Conflict detected: TCPA=3.7 s, horiz=896.3 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639187, -73.761829, 2980.0 m)
+  Flight B pos at TCPA: (40.639912, -73.772409, 2990.0 m)
+[ALERT] Conflict detected: TCPA=7.9 s, horiz=842.3 m, vert=65.0 m
+  Flight A pos at TCPA: (40.634729, -73.763968, 2980.0 m)
+  Flight B pos at TCPA: (40.640560, -73.770339, 3045.0 m)
+[ALERT] Conflict detected: TCPA=0.6 s, horiz=1443.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.642372, -73.760301, 2980.0 m)
+  Flight B pos at TCPA: (40.645699, -73.776838, 3005.0 m)
+[ALERT] Conflict detected: TCPA=10.4 s, horiz=117.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.647950, -73.773178, 3010.0 m)
+  Flight B pos at TCPA: (40.647156, -73.774092, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=355.8 m, vert=20.0 m
+  Flight A pos at TCPA: (40.648471, -73.781038, 3010.0 m)
+  Flight B pos at TCPA: (40.645302, -73.780461, 3030.0 m)
+[ALERT] Conflict detected: TCPA=35.2 s, horiz=453.0 m, vert=35.0 m
+  Flight A pos at TCPA: (40.645448, -73.735488, 3010.0 m)
+  Flight B pos at TCPA: (40.645936, -73.730158, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.5 s, horiz=542.9 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648447, -73.780665, 3010.0 m)
+  Flight B pos at TCPA: (40.651377, -73.775518, 3005.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=765.1 m, vert=40.0 m
+  Flight A pos at TCPA: (40.641579, -73.772796, 2990.0 m)
+  Flight B pos at TCPA: (40.645315, -73.780412, 3030.0 m)
+[ALERT] Conflict detected: TCPA=5.3 s, horiz=215.8 m, vert=55.0 m
+  Flight A pos at TCPA: (40.641651, -73.772813, 2990.0 m)
+  Flight B pos at TCPA: (40.640039, -73.774236, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.0 s, horiz=1079.6 m, vert=15.0 m
+  Flight A pos at TCPA: (40.641396, -73.772754, 2990.0 m)
+  Flight B pos at TCPA: (40.650856, -73.775639, 3005.0 m)
+[ALERT] Conflict detected: TCPA=3.9 s, horiz=702.0 m, vert=15.0 m
+  Flight A pos at TCPA: (40.645862, -73.778433, 3030.0 m)
+  Flight B pos at TCPA: (40.639769, -73.776252, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.0 s, horiz=107.1 m, vert=25.0 m
+  Flight A pos at TCPA: (40.646671, -73.775503, 3030.0 m)
+  Flight B pos at TCPA: (40.647298, -73.776466, 3005.0 m)
+Iteration 6: 0.000491 seconds
+[ALERT] Conflict detected: TCPA=11.2 s, horiz=453.6 m, vert=50.0 m
+  Flight A pos at TCPA: (40.642834, -73.780081, 3000.0 m)
+  Flight B pos at TCPA: (40.639949, -73.776279, 3050.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=515.3 m, vert=50.0 m
+  Flight A pos at TCPA: (40.645318, -73.776807, 3000.0 m)
+  Flight B pos at TCPA: (40.649951, -73.776869, 2950.0 m)
+[ALERT] Conflict detected: TCPA=14.4 s, horiz=32.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.640233, -73.783509, 3000.0 m)
+  Flight B pos at TCPA: (40.640238, -73.783127, 3020.0 m)
+[ALERT] Conflict detected: TCPA=7.6 s, horiz=292.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645759, -73.776226, 3000.0 m)
+  Flight B pos at TCPA: (40.648231, -73.777412, 3010.0 m)
+[ALERT] Conflict detected: TCPA=8.0 s, horiz=282.1 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645418, -73.776675, 3000.0 m)
+  Flight B pos at TCPA: (40.644616, -73.773502, 2990.0 m)
+[ALERT] Conflict detected: TCPA=2.4 s, horiz=612.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.650028, -73.770599, 3000.0 m)
+  Flight B pos at TCPA: (40.646489, -73.776161, 3030.0 m)
+[ALERT] Conflict detected: TCPA=7.1 s, horiz=731.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.646216, -73.775623, 3000.0 m)
+  Flight B pos at TCPA: (40.640392, -73.771597, 3045.0 m)
+[ALERT] Conflict detected: TCPA=4.2 s, horiz=317.4 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648567, -73.772525, 3000.0 m)
+  Flight B pos at TCPA: (40.649877, -73.775867, 3005.0 m)
+[ALERT] Conflict detected: TCPA=15.9 s, horiz=204.1 m, vert=100.0 m
+  Flight A pos at TCPA: (40.643828, -73.771168, 3050.0 m)
+  Flight B pos at TCPA: (40.643791, -73.768750, 2950.0 m)
+[ALERT] Conflict detected: TCPA=9.7 s, horiz=271.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.638728, -73.777889, 3050.0 m)
+  Flight B pos at TCPA: (40.636287, -73.777921, 3020.0 m)
+[ALERT] Conflict detected: TCPA=9.9 s, horiz=1277.9 m, vert=70.0 m
+  Flight A pos at TCPA: (40.638882, -73.777687, 3050.0 m)
+  Flight B pos at TCPA: (40.632642, -73.764970, 2980.0 m)
+[ALERT] Conflict detected: TCPA=17.7 s, horiz=627.0 m, vert=40.0 m
+  Flight A pos at TCPA: (40.645396, -73.769101, 3050.0 m)
+  Flight B pos at TCPA: (40.647212, -73.762065, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=910.0 m, vert=60.0 m
+  Flight A pos at TCPA: (40.639678, -73.776637, 3050.0 m)
+  Flight B pos at TCPA: (40.647652, -73.774207, 2990.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=864.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.637473, -73.779543, 3050.0 m)
+  Flight B pos at TCPA: (40.644045, -73.785009, 3030.0 m)
+[ALERT] Conflict detected: TCPA=8.1 s, horiz=887.3 m, vert=5.0 m
+  Flight A pos at TCPA: (40.637368, -73.779682, 3050.0 m)
+  Flight B pos at TCPA: (40.640597, -73.770065, 3045.0 m)
+[ALERT] Conflict detected: TCPA=1.6 s, horiz=1872.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.631963, -73.786805, 3050.0 m)
+  Flight B pos at TCPA: (40.646898, -73.776559, 3005.0 m)
+[ALERT] Conflict detected: TCPA=12.9 s, horiz=1137.1 m, vert=70.0 m
+  Flight A pos at TCPA: (40.646181, -73.771900, 2950.0 m)
+  Flight B pos at TCPA: (40.638950, -73.781430, 3020.0 m)
+[ALERT] Conflict detected: TCPA=13.5 s, horiz=1902.2 m, vert=30.0 m
+  Flight A pos at TCPA: (40.645700, -73.771266, 2950.0 m)
+  Flight B pos at TCPA: (40.628941, -73.766745, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.1 s, horiz=109.2 m, vert=60.0 m
+  Flight A pos at TCPA: (40.648424, -73.774856, 2950.0 m)
+  Flight B pos at TCPA: (40.647984, -73.773698, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=21.7 m, vert=40.0 m
+  Flight A pos at TCPA: (40.647763, -73.773985, 2950.0 m)
+  Flight B pos at TCPA: (40.647672, -73.774212, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.7 s, horiz=771.6 m, vert=80.0 m
+  Flight A pos at TCPA: (40.651907, -73.779446, 2950.0 m)
+  Flight B pos at TCPA: (40.645097, -73.781202, 3030.0 m)
+[ALERT] Conflict detected: TCPA=15.2 s, horiz=866.7 m, vert=95.0 m
+  Flight A pos at TCPA: (40.644332, -73.769463, 2950.0 m)
+  Flight B pos at TCPA: (40.641988, -73.759667, 3045.0 m)
+[ALERT] Conflict detected: TCPA=6.3 s, horiz=314.3 m, vert=55.0 m
+  Flight A pos at TCPA: (40.651470, -73.778870, 2950.0 m)
+  Flight B pos at TCPA: (40.652292, -73.775305, 3005.0 m)
+[ALERT] Conflict detected: TCPA=6.8 s, horiz=975.4 m, vert=40.0 m
+  Flight A pos at TCPA: (40.633786, -73.774624, 3020.0 m)
+  Flight B pos at TCPA: (40.635902, -73.763405, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=1312.7 m, vert=10.0 m
+  Flight A pos at TCPA: (40.637241, -73.779177, 3020.0 m)
+  Flight B pos at TCPA: (40.647905, -73.772501, 3010.0 m)
+[ALERT] Conflict detected: TCPA=1.0 s, horiz=964.0 m, vert=30.0 m
+  Flight A pos at TCPA: (40.628873, -73.768150, 3020.0 m)
+  Flight B pos at TCPA: (40.637098, -73.771755, 2990.0 m)
+[ALERT] Conflict detected: TCPA=13.8 s, horiz=952.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639736, -73.782465, 3020.0 m)
+  Flight B pos at TCPA: (40.641714, -73.793449, 3030.0 m)
+[ALERT] Conflict detected: TCPA=6.9 s, horiz=761.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.633857, -73.774717, 3020.0 m)
+  Flight B pos at TCPA: (40.640355, -73.771871, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.2 s, horiz=2051.8 m, vert=15.0 m
+  Flight A pos at TCPA: (40.629909, -73.769516, 3020.0 m)
+  Flight B pos at TCPA: (40.647608, -73.776394, 3005.0 m)
+[ALERT] Conflict detected: TCPA=8.7 s, horiz=1850.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.633953, -73.764341, 2980.0 m)
+  Flight B pos at TCPA: (40.648126, -73.775832, 3010.0 m)
+[ALERT] Conflict detected: TCPA=3.7 s, horiz=896.3 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639187, -73.761829, 2980.0 m)
+  Flight B pos at TCPA: (40.639912, -73.772409, 2990.0 m)
+[ALERT] Conflict detected: TCPA=7.9 s, horiz=842.3 m, vert=65.0 m
+  Flight A pos at TCPA: (40.634729, -73.763968, 2980.0 m)
+  Flight B pos at TCPA: (40.640560, -73.770339, 3045.0 m)
+[ALERT] Conflict detected: TCPA=0.6 s, horiz=1443.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.642372, -73.760301, 2980.0 m)
+  Flight B pos at TCPA: (40.645699, -73.776838, 3005.0 m)
+[ALERT] Conflict detected: TCPA=10.4 s, horiz=117.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.647950, -73.773178, 3010.0 m)
+  Flight B pos at TCPA: (40.647156, -73.774092, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=355.8 m, vert=20.0 m
+  Flight A pos at TCPA: (40.648471, -73.781038, 3010.0 m)
+  Flight B pos at TCPA: (40.645302, -73.780461, 3030.0 m)
+[ALERT] Conflict detected: TCPA=35.2 s, horiz=453.0 m, vert=35.0 m
+  Flight A pos at TCPA: (40.645448, -73.735488, 3010.0 m)
+  Flight B pos at TCPA: (40.645936, -73.730158, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.5 s, horiz=542.9 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648447, -73.780665, 3010.0 m)
+  Flight B pos at TCPA: (40.651377, -73.775518, 3005.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=765.1 m, vert=40.0 m
+  Flight A pos at TCPA: (40.641579, -73.772796, 2990.0 m)
+  Flight B pos at TCPA: (40.645315, -73.780412, 3030.0 m)
+[ALERT] Conflict detected: TCPA=5.3 s, horiz=215.8 m, vert=55.0 m
+  Flight A pos at TCPA: (40.641651, -73.772813, 2990.0 m)
+  Flight B pos at TCPA: (40.640039, -73.774236, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.0 s, horiz=1079.6 m, vert=15.0 m
+  Flight A pos at TCPA: (40.641396, -73.772754, 2990.0 m)
+  Flight B pos at TCPA: (40.650856, -73.775639, 3005.0 m)
+[ALERT] Conflict detected: TCPA=3.9 s, horiz=702.0 m, vert=15.0 m
+  Flight A pos at TCPA: (40.645862, -73.778433, 3030.0 m)
+  Flight B pos at TCPA: (40.639769, -73.776252, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.0 s, horiz=107.1 m, vert=25.0 m
+  Flight A pos at TCPA: (40.646671, -73.775503, 3030.0 m)
+  Flight B pos at TCPA: (40.647298, -73.776466, 3005.0 m)
+Iteration 7: 0.000391 seconds
+[ALERT] Conflict detected: TCPA=11.2 s, horiz=453.6 m, vert=50.0 m
+  Flight A pos at TCPA: (40.642834, -73.780081, 3000.0 m)
+  Flight B pos at TCPA: (40.639949, -73.776279, 3050.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=515.3 m, vert=50.0 m
+  Flight A pos at TCPA: (40.645318, -73.776807, 3000.0 m)
+  Flight B pos at TCPA: (40.649951, -73.776869, 2950.0 m)
+[ALERT] Conflict detected: TCPA=14.4 s, horiz=32.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.640233, -73.783509, 3000.0 m)
+  Flight B pos at TCPA: (40.640238, -73.783127, 3020.0 m)
+[ALERT] Conflict detected: TCPA=7.6 s, horiz=292.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645759, -73.776226, 3000.0 m)
+  Flight B pos at TCPA: (40.648231, -73.777412, 3010.0 m)
+[ALERT] Conflict detected: TCPA=8.0 s, horiz=282.1 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645418, -73.776675, 3000.0 m)
+  Flight B pos at TCPA: (40.644616, -73.773502, 2990.0 m)
+[ALERT] Conflict detected: TCPA=2.4 s, horiz=612.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.650028, -73.770599, 3000.0 m)
+  Flight B pos at TCPA: (40.646489, -73.776161, 3030.0 m)
+[ALERT] Conflict detected: TCPA=7.1 s, horiz=731.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.646216, -73.775623, 3000.0 m)
+  Flight B pos at TCPA: (40.640392, -73.771597, 3045.0 m)
+[ALERT] Conflict detected: TCPA=4.2 s, horiz=317.4 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648567, -73.772525, 3000.0 m)
+  Flight B pos at TCPA: (40.649877, -73.775867, 3005.0 m)
+[ALERT] Conflict detected: TCPA=15.9 s, horiz=204.1 m, vert=100.0 m
+  Flight A pos at TCPA: (40.643828, -73.771168, 3050.0 m)
+  Flight B pos at TCPA: (40.643791, -73.768750, 2950.0 m)
+[ALERT] Conflict detected: TCPA=9.7 s, horiz=271.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.638728, -73.777889, 3050.0 m)
+  Flight B pos at TCPA: (40.636287, -73.777921, 3020.0 m)
+[ALERT] Conflict detected: TCPA=9.9 s, horiz=1277.9 m, vert=70.0 m
+  Flight A pos at TCPA: (40.638882, -73.777687, 3050.0 m)
+  Flight B pos at TCPA: (40.632642, -73.764970, 2980.0 m)
+[ALERT] Conflict detected: TCPA=17.7 s, horiz=627.0 m, vert=40.0 m
+  Flight A pos at TCPA: (40.645396, -73.769101, 3050.0 m)
+  Flight B pos at TCPA: (40.647212, -73.762065, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=910.0 m, vert=60.0 m
+  Flight A pos at TCPA: (40.639678, -73.776637, 3050.0 m)
+  Flight B pos at TCPA: (40.647652, -73.774207, 2990.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=864.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.637473, -73.779543, 3050.0 m)
+  Flight B pos at TCPA: (40.644045, -73.785009, 3030.0 m)
+[ALERT] Conflict detected: TCPA=8.1 s, horiz=887.3 m, vert=5.0 m
+  Flight A pos at TCPA: (40.637368, -73.779682, 3050.0 m)
+  Flight B pos at TCPA: (40.640597, -73.770065, 3045.0 m)
+[ALERT] Conflict detected: TCPA=1.6 s, horiz=1872.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.631963, -73.786805, 3050.0 m)
+  Flight B pos at TCPA: (40.646898, -73.776559, 3005.0 m)
+[ALERT] Conflict detected: TCPA=12.9 s, horiz=1137.1 m, vert=70.0 m
+  Flight A pos at TCPA: (40.646181, -73.771900, 2950.0 m)
+  Flight B pos at TCPA: (40.638950, -73.781430, 3020.0 m)
+[ALERT] Conflict detected: TCPA=13.5 s, horiz=1902.2 m, vert=30.0 m
+  Flight A pos at TCPA: (40.645700, -73.771266, 2950.0 m)
+  Flight B pos at TCPA: (40.628941, -73.766745, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.1 s, horiz=109.2 m, vert=60.0 m
+  Flight A pos at TCPA: (40.648424, -73.774856, 2950.0 m)
+  Flight B pos at TCPA: (40.647984, -73.773698, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=21.7 m, vert=40.0 m
+  Flight A pos at TCPA: (40.647763, -73.773985, 2950.0 m)
+  Flight B pos at TCPA: (40.647672, -73.774212, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.7 s, horiz=771.6 m, vert=80.0 m
+  Flight A pos at TCPA: (40.651907, -73.779446, 2950.0 m)
+  Flight B pos at TCPA: (40.645097, -73.781202, 3030.0 m)
+[ALERT] Conflict detected: TCPA=15.2 s, horiz=866.7 m, vert=95.0 m
+  Flight A pos at TCPA: (40.644332, -73.769463, 2950.0 m)
+  Flight B pos at TCPA: (40.641988, -73.759667, 3045.0 m)
+[ALERT] Conflict detected: TCPA=6.3 s, horiz=314.3 m, vert=55.0 m
+  Flight A pos at TCPA: (40.651470, -73.778870, 2950.0 m)
+  Flight B pos at TCPA: (40.652292, -73.775305, 3005.0 m)
+[ALERT] Conflict detected: TCPA=6.8 s, horiz=975.4 m, vert=40.0 m
+  Flight A pos at TCPA: (40.633786, -73.774624, 3020.0 m)
+  Flight B pos at TCPA: (40.635902, -73.763405, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=1312.7 m, vert=10.0 m
+  Flight A pos at TCPA: (40.637241, -73.779177, 3020.0 m)
+  Flight B pos at TCPA: (40.647905, -73.772501, 3010.0 m)
+[ALERT] Conflict detected: TCPA=1.0 s, horiz=964.0 m, vert=30.0 m
+  Flight A pos at TCPA: (40.628873, -73.768150, 3020.0 m)
+  Flight B pos at TCPA: (40.637098, -73.771755, 2990.0 m)
+[ALERT] Conflict detected: TCPA=13.8 s, horiz=952.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639736, -73.782465, 3020.0 m)
+  Flight B pos at TCPA: (40.641714, -73.793449, 3030.0 m)
+[ALERT] Conflict detected: TCPA=6.9 s, horiz=761.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.633857, -73.774717, 3020.0 m)
+  Flight B pos at TCPA: (40.640355, -73.771871, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.2 s, horiz=2051.8 m, vert=15.0 m
+  Flight A pos at TCPA: (40.629909, -73.769516, 3020.0 m)
+  Flight B pos at TCPA: (40.647608, -73.776394, 3005.0 m)
+[ALERT] Conflict detected: TCPA=8.7 s, horiz=1850.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.633953, -73.764341, 2980.0 m)
+  Flight B pos at TCPA: (40.648126, -73.775832, 3010.0 m)
+[ALERT] Conflict detected: TCPA=3.7 s, horiz=896.3 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639187, -73.761829, 2980.0 m)
+  Flight B pos at TCPA: (40.639912, -73.772409, 2990.0 m)
+[ALERT] Conflict detected: TCPA=7.9 s, horiz=842.3 m, vert=65.0 m
+  Flight A pos at TCPA: (40.634729, -73.763968, 2980.0 m)
+  Flight B pos at TCPA: (40.640560, -73.770339, 3045.0 m)
+[ALERT] Conflict detected: TCPA=0.6 s, horiz=1443.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.642372, -73.760301, 2980.0 m)
+  Flight B pos at TCPA: (40.645699, -73.776838, 3005.0 m)
+[ALERT] Conflict detected: TCPA=10.4 s, horiz=117.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.647950, -73.773178, 3010.0 m)
+  Flight B pos at TCPA: (40.647156, -73.774092, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=355.8 m, vert=20.0 m
+  Flight A pos at TCPA: (40.648471, -73.781038, 3010.0 m)
+  Flight B pos at TCPA: (40.645302, -73.780461, 3030.0 m)
+[ALERT] Conflict detected: TCPA=35.2 s, horiz=453.0 m, vert=35.0 m
+  Flight A pos at TCPA: (40.645448, -73.735488, 3010.0 m)
+  Flight B pos at TCPA: (40.645936, -73.730158, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.5 s, horiz=542.9 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648447, -73.780665, 3010.0 m)
+  Flight B pos at TCPA: (40.651377, -73.775518, 3005.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=765.1 m, vert=40.0 m
+  Flight A pos at TCPA: (40.641579, -73.772796, 2990.0 m)
+  Flight B pos at TCPA: (40.645315, -73.780412, 3030.0 m)
+[ALERT] Conflict detected: TCPA=5.3 s, horiz=215.8 m, vert=55.0 m
+  Flight A pos at TCPA: (40.641651, -73.772813, 2990.0 m)
+  Flight B pos at TCPA: (40.640039, -73.774236, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.0 s, horiz=1079.6 m, vert=15.0 m
+  Flight A pos at TCPA: (40.641396, -73.772754, 2990.0 m)
+  Flight B pos at TCPA: (40.650856, -73.775639, 3005.0 m)
+[ALERT] Conflict detected: TCPA=3.9 s, horiz=702.0 m, vert=15.0 m
+  Flight A pos at TCPA: (40.645862, -73.778433, 3030.0 m)
+  Flight B pos at TCPA: (40.639769, -73.776252, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.0 s, horiz=107.1 m, vert=25.0 m
+  Flight A pos at TCPA: (40.646671, -73.775503, 3030.0 m)
+  Flight B pos at TCPA: (40.647298, -73.776466, 3005.0 m)
+Iteration 8: 0.000351 seconds
+[ALERT] Conflict detected: TCPA=11.2 s, horiz=453.6 m, vert=50.0 m
+  Flight A pos at TCPA: (40.642834, -73.780081, 3000.0 m)
+  Flight B pos at TCPA: (40.639949, -73.776279, 3050.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=515.3 m, vert=50.0 m
+  Flight A pos at TCPA: (40.645318, -73.776807, 3000.0 m)
+  Flight B pos at TCPA: (40.649951, -73.776869, 2950.0 m)
+[ALERT] Conflict detected: TCPA=14.4 s, horiz=32.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.640233, -73.783509, 3000.0 m)
+  Flight B pos at TCPA: (40.640238, -73.783127, 3020.0 m)
+[ALERT] Conflict detected: TCPA=7.6 s, horiz=292.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645759, -73.776226, 3000.0 m)
+  Flight B pos at TCPA: (40.648231, -73.777412, 3010.0 m)
+[ALERT] Conflict detected: TCPA=8.0 s, horiz=282.1 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645418, -73.776675, 3000.0 m)
+  Flight B pos at TCPA: (40.644616, -73.773502, 2990.0 m)
+[ALERT] Conflict detected: TCPA=2.4 s, horiz=612.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.650028, -73.770599, 3000.0 m)
+  Flight B pos at TCPA: (40.646489, -73.776161, 3030.0 m)
+[ALERT] Conflict detected: TCPA=7.1 s, horiz=731.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.646216, -73.775623, 3000.0 m)
+  Flight B pos at TCPA: (40.640392, -73.771597, 3045.0 m)
+[ALERT] Conflict detected: TCPA=4.2 s, horiz=317.4 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648567, -73.772525, 3000.0 m)
+  Flight B pos at TCPA: (40.649877, -73.775867, 3005.0 m)
+[ALERT] Conflict detected: TCPA=15.9 s, horiz=204.1 m, vert=100.0 m
+  Flight A pos at TCPA: (40.643828, -73.771168, 3050.0 m)
+  Flight B pos at TCPA: (40.643791, -73.768750, 2950.0 m)
+[ALERT] Conflict detected: TCPA=9.7 s, horiz=271.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.638728, -73.777889, 3050.0 m)
+  Flight B pos at TCPA: (40.636287, -73.777921, 3020.0 m)
+[ALERT] Conflict detected: TCPA=9.9 s, horiz=1277.9 m, vert=70.0 m
+  Flight A pos at TCPA: (40.638882, -73.777687, 3050.0 m)
+  Flight B pos at TCPA: (40.632642, -73.764970, 2980.0 m)
+[ALERT] Conflict detected: TCPA=17.7 s, horiz=627.0 m, vert=40.0 m
+  Flight A pos at TCPA: (40.645396, -73.769101, 3050.0 m)
+  Flight B pos at TCPA: (40.647212, -73.762065, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=910.0 m, vert=60.0 m
+  Flight A pos at TCPA: (40.639678, -73.776637, 3050.0 m)
+  Flight B pos at TCPA: (40.647652, -73.774207, 2990.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=864.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.637473, -73.779543, 3050.0 m)
+  Flight B pos at TCPA: (40.644045, -73.785009, 3030.0 m)
+[ALERT] Conflict detected: TCPA=8.1 s, horiz=887.3 m, vert=5.0 m
+  Flight A pos at TCPA: (40.637368, -73.779682, 3050.0 m)
+  Flight B pos at TCPA: (40.640597, -73.770065, 3045.0 m)
+[ALERT] Conflict detected: TCPA=1.6 s, horiz=1872.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.631963, -73.786805, 3050.0 m)
+  Flight B pos at TCPA: (40.646898, -73.776559, 3005.0 m)
+[ALERT] Conflict detected: TCPA=12.9 s, horiz=1137.1 m, vert=70.0 m
+  Flight A pos at TCPA: (40.646181, -73.771900, 2950.0 m)
+  Flight B pos at TCPA: (40.638950, -73.781430, 3020.0 m)
+[ALERT] Conflict detected: TCPA=13.5 s, horiz=1902.2 m, vert=30.0 m
+  Flight A pos at TCPA: (40.645700, -73.771266, 2950.0 m)
+  Flight B pos at TCPA: (40.628941, -73.766745, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.1 s, horiz=109.2 m, vert=60.0 m
+  Flight A pos at TCPA: (40.648424, -73.774856, 2950.0 m)
+  Flight B pos at TCPA: (40.647984, -73.773698, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=21.7 m, vert=40.0 m
+  Flight A pos at TCPA: (40.647763, -73.773985, 2950.0 m)
+  Flight B pos at TCPA: (40.647672, -73.774212, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.7 s, horiz=771.6 m, vert=80.0 m
+  Flight A pos at TCPA: (40.651907, -73.779446, 2950.0 m)
+  Flight B pos at TCPA: (40.645097, -73.781202, 3030.0 m)
+[ALERT] Conflict detected: TCPA=15.2 s, horiz=866.7 m, vert=95.0 m
+  Flight A pos at TCPA: (40.644332, -73.769463, 2950.0 m)
+  Flight B pos at TCPA: (40.641988, -73.759667, 3045.0 m)
+[ALERT] Conflict detected: TCPA=6.3 s, horiz=314.3 m, vert=55.0 m
+  Flight A pos at TCPA: (40.651470, -73.778870, 2950.0 m)
+  Flight B pos at TCPA: (40.652292, -73.775305, 3005.0 m)
+[ALERT] Conflict detected: TCPA=6.8 s, horiz=975.4 m, vert=40.0 m
+  Flight A pos at TCPA: (40.633786, -73.774624, 3020.0 m)
+  Flight B pos at TCPA: (40.635902, -73.763405, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=1312.7 m, vert=10.0 m
+  Flight A pos at TCPA: (40.637241, -73.779177, 3020.0 m)
+  Flight B pos at TCPA: (40.647905, -73.772501, 3010.0 m)
+[ALERT] Conflict detected: TCPA=1.0 s, horiz=964.0 m, vert=30.0 m
+  Flight A pos at TCPA: (40.628873, -73.768150, 3020.0 m)
+  Flight B pos at TCPA: (40.637098, -73.771755, 2990.0 m)
+[ALERT] Conflict detected: TCPA=13.8 s, horiz=952.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639736, -73.782465, 3020.0 m)
+  Flight B pos at TCPA: (40.641714, -73.793449, 3030.0 m)
+[ALERT] Conflict detected: TCPA=6.9 s, horiz=761.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.633857, -73.774717, 3020.0 m)
+  Flight B pos at TCPA: (40.640355, -73.771871, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.2 s, horiz=2051.8 m, vert=15.0 m
+  Flight A pos at TCPA: (40.629909, -73.769516, 3020.0 m)
+  Flight B pos at TCPA: (40.647608, -73.776394, 3005.0 m)
+[ALERT] Conflict detected: TCPA=8.7 s, horiz=1850.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.633953, -73.764341, 2980.0 m)
+  Flight B pos at TCPA: (40.648126, -73.775832, 3010.0 m)
+[ALERT] Conflict detected: TCPA=3.7 s, horiz=896.3 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639187, -73.761829, 2980.0 m)
+  Flight B pos at TCPA: (40.639912, -73.772409, 2990.0 m)
+[ALERT] Conflict detected: TCPA=7.9 s, horiz=842.3 m, vert=65.0 m
+  Flight A pos at TCPA: (40.634729, -73.763968, 2980.0 m)
+  Flight B pos at TCPA: (40.640560, -73.770339, 3045.0 m)
+[ALERT] Conflict detected: TCPA=0.6 s, horiz=1443.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.642372, -73.760301, 2980.0 m)
+  Flight B pos at TCPA: (40.645699, -73.776838, 3005.0 m)
+[ALERT] Conflict detected: TCPA=10.4 s, horiz=117.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.647950, -73.773178, 3010.0 m)
+  Flight B pos at TCPA: (40.647156, -73.774092, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=355.8 m, vert=20.0 m
+  Flight A pos at TCPA: (40.648471, -73.781038, 3010.0 m)
+  Flight B pos at TCPA: (40.645302, -73.780461, 3030.0 m)
+[ALERT] Conflict detected: TCPA=35.2 s, horiz=453.0 m, vert=35.0 m
+  Flight A pos at TCPA: (40.645448, -73.735488, 3010.0 m)
+  Flight B pos at TCPA: (40.645936, -73.730158, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.5 s, horiz=542.9 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648447, -73.780665, 3010.0 m)
+  Flight B pos at TCPA: (40.651377, -73.775518, 3005.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=765.1 m, vert=40.0 m
+  Flight A pos at TCPA: (40.641579, -73.772796, 2990.0 m)
+  Flight B pos at TCPA: (40.645315, -73.780412, 3030.0 m)
+[ALERT] Conflict detected: TCPA=5.3 s, horiz=215.8 m, vert=55.0 m
+  Flight A pos at TCPA: (40.641651, -73.772813, 2990.0 m)
+  Flight B pos at TCPA: (40.640039, -73.774236, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.0 s, horiz=1079.6 m, vert=15.0 m
+  Flight A pos at TCPA: (40.641396, -73.772754, 2990.0 m)
+  Flight B pos at TCPA: (40.650856, -73.775639, 3005.0 m)
+[ALERT] Conflict detected: TCPA=3.9 s, horiz=702.0 m, vert=15.0 m
+  Flight A pos at TCPA: (40.645862, -73.778433, 3030.0 m)
+  Flight B pos at TCPA: (40.639769, -73.776252, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.0 s, horiz=107.1 m, vert=25.0 m
+  Flight A pos at TCPA: (40.646671, -73.775503, 3030.0 m)
+  Flight B pos at TCPA: (40.647298, -73.776466, 3005.0 m)
+Iteration 9: 0.000462 seconds
+[ALERT] Conflict detected: TCPA=11.2 s, horiz=453.6 m, vert=50.0 m
+  Flight A pos at TCPA: (40.642834, -73.780081, 3000.0 m)
+  Flight B pos at TCPA: (40.639949, -73.776279, 3050.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=515.3 m, vert=50.0 m
+  Flight A pos at TCPA: (40.645318, -73.776807, 3000.0 m)
+  Flight B pos at TCPA: (40.649951, -73.776869, 2950.0 m)
+[ALERT] Conflict detected: TCPA=14.4 s, horiz=32.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.640233, -73.783509, 3000.0 m)
+  Flight B pos at TCPA: (40.640238, -73.783127, 3020.0 m)
+[ALERT] Conflict detected: TCPA=7.6 s, horiz=292.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645759, -73.776226, 3000.0 m)
+  Flight B pos at TCPA: (40.648231, -73.777412, 3010.0 m)
+[ALERT] Conflict detected: TCPA=8.0 s, horiz=282.1 m, vert=10.0 m
+  Flight A pos at TCPA: (40.645418, -73.776675, 3000.0 m)
+  Flight B pos at TCPA: (40.644616, -73.773502, 2990.0 m)
+[ALERT] Conflict detected: TCPA=2.4 s, horiz=612.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.650028, -73.770599, 3000.0 m)
+  Flight B pos at TCPA: (40.646489, -73.776161, 3030.0 m)
+[ALERT] Conflict detected: TCPA=7.1 s, horiz=731.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.646216, -73.775623, 3000.0 m)
+  Flight B pos at TCPA: (40.640392, -73.771597, 3045.0 m)
+[ALERT] Conflict detected: TCPA=4.2 s, horiz=317.4 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648567, -73.772525, 3000.0 m)
+  Flight B pos at TCPA: (40.649877, -73.775867, 3005.0 m)
+[ALERT] Conflict detected: TCPA=15.9 s, horiz=204.1 m, vert=100.0 m
+  Flight A pos at TCPA: (40.643828, -73.771168, 3050.0 m)
+  Flight B pos at TCPA: (40.643791, -73.768750, 2950.0 m)
+[ALERT] Conflict detected: TCPA=9.7 s, horiz=271.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.638728, -73.777889, 3050.0 m)
+  Flight B pos at TCPA: (40.636287, -73.777921, 3020.0 m)
+[ALERT] Conflict detected: TCPA=9.9 s, horiz=1277.9 m, vert=70.0 m
+  Flight A pos at TCPA: (40.638882, -73.777687, 3050.0 m)
+  Flight B pos at TCPA: (40.632642, -73.764970, 2980.0 m)
+[ALERT] Conflict detected: TCPA=17.7 s, horiz=627.0 m, vert=40.0 m
+  Flight A pos at TCPA: (40.645396, -73.769101, 3050.0 m)
+  Flight B pos at TCPA: (40.647212, -73.762065, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=910.0 m, vert=60.0 m
+  Flight A pos at TCPA: (40.639678, -73.776637, 3050.0 m)
+  Flight B pos at TCPA: (40.647652, -73.774207, 2990.0 m)
+[ALERT] Conflict detected: TCPA=8.2 s, horiz=864.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.637473, -73.779543, 3050.0 m)
+  Flight B pos at TCPA: (40.644045, -73.785009, 3030.0 m)
+[ALERT] Conflict detected: TCPA=8.1 s, horiz=887.3 m, vert=5.0 m
+  Flight A pos at TCPA: (40.637368, -73.779682, 3050.0 m)
+  Flight B pos at TCPA: (40.640597, -73.770065, 3045.0 m)
+[ALERT] Conflict detected: TCPA=1.6 s, horiz=1872.3 m, vert=45.0 m
+  Flight A pos at TCPA: (40.631963, -73.786805, 3050.0 m)
+  Flight B pos at TCPA: (40.646898, -73.776559, 3005.0 m)
+[ALERT] Conflict detected: TCPA=12.9 s, horiz=1137.1 m, vert=70.0 m
+  Flight A pos at TCPA: (40.646181, -73.771900, 2950.0 m)
+  Flight B pos at TCPA: (40.638950, -73.781430, 3020.0 m)
+[ALERT] Conflict detected: TCPA=13.5 s, horiz=1902.2 m, vert=30.0 m
+  Flight A pos at TCPA: (40.645700, -73.771266, 2950.0 m)
+  Flight B pos at TCPA: (40.628941, -73.766745, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.1 s, horiz=109.2 m, vert=60.0 m
+  Flight A pos at TCPA: (40.648424, -73.774856, 2950.0 m)
+  Flight B pos at TCPA: (40.647984, -73.773698, 3010.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=21.7 m, vert=40.0 m
+  Flight A pos at TCPA: (40.647763, -73.773985, 2950.0 m)
+  Flight B pos at TCPA: (40.647672, -73.774212, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.7 s, horiz=771.6 m, vert=80.0 m
+  Flight A pos at TCPA: (40.651907, -73.779446, 2950.0 m)
+  Flight B pos at TCPA: (40.645097, -73.781202, 3030.0 m)
+[ALERT] Conflict detected: TCPA=15.2 s, horiz=866.7 m, vert=95.0 m
+  Flight A pos at TCPA: (40.644332, -73.769463, 2950.0 m)
+  Flight B pos at TCPA: (40.641988, -73.759667, 3045.0 m)
+[ALERT] Conflict detected: TCPA=6.3 s, horiz=314.3 m, vert=55.0 m
+  Flight A pos at TCPA: (40.651470, -73.778870, 2950.0 m)
+  Flight B pos at TCPA: (40.652292, -73.775305, 3005.0 m)
+[ALERT] Conflict detected: TCPA=6.8 s, horiz=975.4 m, vert=40.0 m
+  Flight A pos at TCPA: (40.633786, -73.774624, 3020.0 m)
+  Flight B pos at TCPA: (40.635902, -73.763405, 2980.0 m)
+[ALERT] Conflict detected: TCPA=10.9 s, horiz=1312.7 m, vert=10.0 m
+  Flight A pos at TCPA: (40.637241, -73.779177, 3020.0 m)
+  Flight B pos at TCPA: (40.647905, -73.772501, 3010.0 m)
+[ALERT] Conflict detected: TCPA=1.0 s, horiz=964.0 m, vert=30.0 m
+  Flight A pos at TCPA: (40.628873, -73.768150, 3020.0 m)
+  Flight B pos at TCPA: (40.637098, -73.771755, 2990.0 m)
+[ALERT] Conflict detected: TCPA=13.8 s, horiz=952.5 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639736, -73.782465, 3020.0 m)
+  Flight B pos at TCPA: (40.641714, -73.793449, 3030.0 m)
+[ALERT] Conflict detected: TCPA=6.9 s, horiz=761.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.633857, -73.774717, 3020.0 m)
+  Flight B pos at TCPA: (40.640355, -73.771871, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.2 s, horiz=2051.8 m, vert=15.0 m
+  Flight A pos at TCPA: (40.629909, -73.769516, 3020.0 m)
+  Flight B pos at TCPA: (40.647608, -73.776394, 3005.0 m)
+[ALERT] Conflict detected: TCPA=8.7 s, horiz=1850.4 m, vert=30.0 m
+  Flight A pos at TCPA: (40.633953, -73.764341, 2980.0 m)
+  Flight B pos at TCPA: (40.648126, -73.775832, 3010.0 m)
+[ALERT] Conflict detected: TCPA=3.7 s, horiz=896.3 m, vert=10.0 m
+  Flight A pos at TCPA: (40.639187, -73.761829, 2980.0 m)
+  Flight B pos at TCPA: (40.639912, -73.772409, 2990.0 m)
+[ALERT] Conflict detected: TCPA=7.9 s, horiz=842.3 m, vert=65.0 m
+  Flight A pos at TCPA: (40.634729, -73.763968, 2980.0 m)
+  Flight B pos at TCPA: (40.640560, -73.770339, 3045.0 m)
+[ALERT] Conflict detected: TCPA=0.6 s, horiz=1443.5 m, vert=25.0 m
+  Flight A pos at TCPA: (40.642372, -73.760301, 2980.0 m)
+  Flight B pos at TCPA: (40.645699, -73.776838, 3005.0 m)
+[ALERT] Conflict detected: TCPA=10.4 s, horiz=117.2 m, vert=20.0 m
+  Flight A pos at TCPA: (40.647950, -73.773178, 3010.0 m)
+  Flight B pos at TCPA: (40.647156, -73.774092, 2990.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=355.8 m, vert=20.0 m
+  Flight A pos at TCPA: (40.648471, -73.781038, 3010.0 m)
+  Flight B pos at TCPA: (40.645302, -73.780461, 3030.0 m)
+[ALERT] Conflict detected: TCPA=35.2 s, horiz=453.0 m, vert=35.0 m
+  Flight A pos at TCPA: (40.645448, -73.735488, 3010.0 m)
+  Flight B pos at TCPA: (40.645936, -73.730158, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.5 s, horiz=542.9 m, vert=5.0 m
+  Flight A pos at TCPA: (40.648447, -73.780665, 3010.0 m)
+  Flight B pos at TCPA: (40.651377, -73.775518, 3005.0 m)
+[ALERT] Conflict detected: TCPA=5.2 s, horiz=765.1 m, vert=40.0 m
+  Flight A pos at TCPA: (40.641579, -73.772796, 2990.0 m)
+  Flight B pos at TCPA: (40.645315, -73.780412, 3030.0 m)
+[ALERT] Conflict detected: TCPA=5.3 s, horiz=215.8 m, vert=55.0 m
+  Flight A pos at TCPA: (40.641651, -73.772813, 2990.0 m)
+  Flight B pos at TCPA: (40.640039, -73.774236, 3045.0 m)
+[ALERT] Conflict detected: TCPA=5.0 s, horiz=1079.6 m, vert=15.0 m
+  Flight A pos at TCPA: (40.641396, -73.772754, 2990.0 m)
+  Flight B pos at TCPA: (40.650856, -73.775639, 3005.0 m)
+[ALERT] Conflict detected: TCPA=3.9 s, horiz=702.0 m, vert=15.0 m
+  Flight A pos at TCPA: (40.645862, -73.778433, 3030.0 m)
+  Flight B pos at TCPA: (40.639769, -73.776252, 3045.0 m)
+[ALERT] Conflict detected: TCPA=2.0 s, horiz=107.1 m, vert=25.0 m
+  Flight A pos at TCPA: (40.646671, -73.775503, 3030.0 m)
+  Flight B pos at TCPA: (40.647298, -73.776466, 3005.0 m)
+Iteration 10: 0.000365 seconds
