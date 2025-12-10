@@ -29,41 +29,41 @@ Current ATC conflict detection systems typically provide alerts only **minutes b
 
 ### Key Capabilities
 
-| Capability | Details |
-|---|---|
-| **Data Source** | Real-time ADS-B telemetry (FlightRadar24, OpenSky Network) |
-| **Prediction Horizon** | ≥30 minutes lookahead |
-| **Alert Metric** | Probability + Time-to-Closest-Approach (TCPA) |
-| **Minimum Safe Separation** | 5 NM horizontal, 1,000 ft vertical (configurable) |
-| **Output** | Real-time alerts, dashboard visualizations, data logs |
+| Capability                  | Details                                                    |
+| --------------------------- | ---------------------------------------------------------- |
+| **Data Source**             | Real-time ADS-B telemetry (FlightRadar24, OpenSky Network) |
+| **Prediction Horizon**      | ≥30 minutes lookahead                                      |
+| **Alert Metric**            | Probability + Time-to-Closest-Approach (TCPA)              |
+| **Minimum Safe Separation** | 5 NM horizontal, 1,000 ft vertical (configurable)          |
+| **Output**                  | Real-time alerts, dashboard visualizations, data logs      |
 
 ---
 
 ## 🎯 Project Goals
 
-| Goal | Priority | Status |
-|---|---|---|
-| Build ML-driven early warning system | **Critical** | In Progress |
-| Achieve 30-minute lookahead | **Critical** | In Progress |
-| Real-time processing (<100 ms/pair) | **High** | In Progress |
-| Scalable to 1000+ concurrent flights | **High** | Design Phase |
-| Reduce false alarms | **High** | Model Training |
-| Interpretable predictions | **Medium** | Future Work |
+| Goal                                 | Priority     | Status         |
+| ------------------------------------ | ------------ | -------------- |
+| Build ML-driven early warning system | **Critical** | In Progress    |
+| Achieve 30-minute lookahead          | **Critical** | In Progress    |
+| Real-time processing (<100 ms/pair)  | **High**     | In Progress    |
+| Scalable to 1000+ concurrent flights | **High**     | Design Phase   |
+| Reduce false alarms                  | **High**     | Model Training |
+| Interpretable predictions            | **Medium**   | Future Work    |
 
 ---
 
 ## 📦 Key Features
 
-| Feature | Status | Description |
-|---|---|---|
-| Real-time ADS-B ingestion | ✅ | Stream flight data from multiple sources |
-| Flight trajectory projection | ✅ | Compute future positions using vector kinematics |
-| Pairwise conflict scoring | ✅ | Analyze all flight pairs for risk |
-| Proximity filtering | ✅ | Fast spatial index (H3, Ball Tree) to reduce comparisons |
-| ML-based prediction | 🔄 | Gradient Boosting, LSTM, and hybrid models |
-| Alert generation | ✅ | Timestamped alerts with metrics |
-| Dashboard visualization | 🔄 | Web UI with Mapbox/Leaflet |
-| Historical analytics | ✅ | Conflict logging and evaluation |
+| Feature                      | Status | Description                                              |
+| ---------------------------- | ------ | -------------------------------------------------------- |
+| Real-time ADS-B ingestion    | ✅     | Stream flight data from multiple sources                 |
+| Flight trajectory projection | ✅     | Compute future positions using vector kinematics         |
+| Pairwise conflict scoring    | ✅     | Analyze all flight pairs for risk                        |
+| Proximity filtering          | ✅     | Fast spatial index (H3, Ball Tree) to reduce comparisons |
+| ML-based prediction          | 🔄     | Gradient Boosting, LSTM, and hybrid models               |
+| Alert generation             | ✅     | Timestamped alerts with metrics                          |
+| Dashboard visualization      | 🔄     | Web UI with Mapbox/Leaflet                               |
+| Historical analytics         | ✅     | Conflict logging and evaluation                          |
 
 ---
 
@@ -124,18 +124,18 @@ Current ATC conflict detection systems typically provide alerts only **minutes b
 
 ## ⚙️ Technology Stack
 
-| Component | Technology | Purpose |
-|---|---|---|
-| **Language** | Python 3.9+, C11 | Data pipeline, high-performance engine |
-| **Data Processing** | NumPy, Pandas | Trajectory arrays, feature engineering |
-| **Geospatial** | H3, GeoPy, SciPy | Spatial indexing, distance calculations |
-| **ML Frameworks** | XGBoost, LightGBM, PyTorch | Model training & inference |
-| **Concurrency (C)** | pthreads, C11 Atomics | Lock-free ring buffers for real-time processing |
-| **Web API** | Flask / FastAPI | Alert service & data endpoints |
-| **Frontend** | React, Mapbox/Leaflet | ATC dashboard visualization |
-| **Database** | PostgreSQL (PostGIS) | Trajectory history, alerts |
-| **Testing** | pytest | Unit & integration tests |
-| **Containerization** | Docker | Deployment & reproducibility |
+| Component            | Technology                 | Purpose                                         |
+| -------------------- | -------------------------- | ----------------------------------------------- |
+| **Language**         | Python 3.9+, C11           | Data pipeline, high-performance engine          |
+| **Data Processing**  | NumPy, Pandas              | Trajectory arrays, feature engineering          |
+| **Geospatial**       | H3, GeoPy, SciPy           | Spatial indexing, distance calculations         |
+| **ML Frameworks**    | XGBoost, LightGBM, PyTorch | Model training & inference                      |
+| **Concurrency (C)**  | pthreads, C11 Atomics      | Lock-free ring buffers for real-time processing |
+| **Web API**          | Flask / FastAPI            | Alert service & data endpoints                  |
+| **Frontend**         | React, Mapbox/Leaflet      | ATC dashboard visualization                     |
+| **Database**         | PostgreSQL (PostGIS)       | Trajectory history, alerts                      |
+| **Testing**          | pytest                     | Unit & integration tests                        |
+| **Containerization** | Docker                     | Deployment & reproducibility                    |
 
 ---
 
@@ -192,13 +192,13 @@ The **conflict detection engine** (`src/engine/test_engine.c`) is a high-perform
 
 #### Lock-Free Implementation Details
 
-| Component | Implementation | Benefits |
-|---|---|---|
-| **Pair Queue** | C11 atomic ring buffer (power-of-2 size) | Zero-copy indices only; no mutex overhead |
-| **Result Queue** | C11 atomic ring buffer + per-slot ready flags | Multiple producers (consumers) supported |
-| **Synchronization** | `atomic_load/store` with memory barriers | Wait-free reads; short nanosleep on contention |
-| **Memory Order** | `memory_order_acquire`, `memory_order_release` | Prevents reordering; ensures visibility |
-| **Scalability** | O(n) pairs → single producer, N consumers | Linear speedup with consumer count |
+| Component           | Implementation                                 | Benefits                                       |
+| ------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| **Pair Queue**      | C11 atomic ring buffer (power-of-2 size)       | Zero-copy indices only; no mutex overhead      |
+| **Result Queue**    | C11 atomic ring buffer + per-slot ready flags  | Multiple producers (consumers) supported       |
+| **Synchronization** | `atomic_load/store` with memory barriers       | Wait-free reads; short nanosleep on contention |
+| **Memory Order**    | `memory_order_acquire`, `memory_order_release` | Prevents reordering; ensures visibility        |
+| **Scalability**     | O(n) pairs → single producer, N consumers      | Linear speedup with consumer count             |
 
 ### Key Algorithms
 
@@ -226,11 +226,11 @@ Math:
   Relative position: r = pos2 - pos1
   Relative velocity: v = vel2 - vel1
   TCPA = -(r · v) / |v|²    if |v| > ε, else TCPA = 0
-  
+
   Positions at TCPA:
     p1_cpa = pos1 + vel1 * TCPA
     p2_cpa = pos2 + vel2 * TCPA
-  
+
   Horizontal distance: dist = |p1_cpa - p2_cpa| (meters)
   Vertical separation: alt_diff = |z1_cpa - z2_cpa| (feet)
 ```
@@ -251,13 +251,13 @@ Conflict = TRUE if:
 
 ### Performance Characteristics
 
-| Metric | Target | Implementation Notes |
-|---|---|---|
-| **Pair throughput** | >10,000 pairs/sec | Lock-free; minimal CPU cache misses |
-| **Latency (per pair)** | <100 μs | Includes TCPA, CPA, conflict check |
-| **Memory (pair queue)** | ~80 KB (1024 pairs × 2 ints) | Tiny; fits in L3 cache |
-| **Memory (result queue)** | ~800 KB (1024 × ConflictResult) | Acceptable for batch results |
-| **Thread scalability** | Linear (1–8 consumers) | Minimal lock contention |
+| Metric                    | Target                          | Implementation Notes                |
+| ------------------------- | ------------------------------- | ----------------------------------- |
+| **Pair throughput**       | >10,000 pairs/sec               | Lock-free; minimal CPU cache misses |
+| **Latency (per pair)**    | <100 μs                         | Includes TCPA, CPA, conflict check  |
+| **Memory (pair queue)**   | ~80 KB (1024 pairs × 2 ints)    | Tiny; fits in L3 cache              |
+| **Memory (result queue)** | ~800 KB (1024 × ConflictResult) | Acceptable for batch results        |
+| **Thread scalability**    | Linear (1–8 consumers)          | Minimal lock contention             |
 
 ### Code Example: Using the Engine
 
@@ -456,7 +456,6 @@ gcc -std=c11 -O2 test_engine.c -o test_engine -lpthread
 
 ```bash
 # Data source configuration
-FLIGHTRADAR24_API_KEY=your_api_key
 OPENSKY_USERNAME=your_username
 OPENSKY_PASSWORD=your_password
 
@@ -483,25 +482,25 @@ CONFIDENCE_THRESHOLD=0.7
 
 ### Configurable Thresholds
 
-| Parameter | Default | Description |
-|---|---|---|
-| `horiz_thresh_m` | 9260 | Minimum horizontal separation (5 NM) |
-| `vert_thresh_m` | 305 | Minimum vertical separation (1000 ft) |
-| `horizon_s` | 600 | Lookahead window (10 minutes in engine, 30+ in ML) |
-| `proximity_thresh_m` | 10000 | Proximity filter for candidate pairs (10 km) |
+| Parameter            | Default | Description                                        |
+| -------------------- | ------- | -------------------------------------------------- |
+| `horiz_thresh_m`     | 9260    | Minimum horizontal separation (5 NM)               |
+| `vert_thresh_m`      | 305     | Minimum vertical separation (1000 ft)              |
+| `horizon_s`          | 600     | Lookahead window (10 minutes in engine, 30+ in ML) |
+| `proximity_thresh_m` | 10000   | Proximity filter for candidate pairs (10 km)       |
 
 ---
 
 ## 📊 Evaluation Metrics
 
-| Metric | Definition | Target |
-|---|---|---|
-| **Precision** | (TP) / (TP + FP) | >0.95 (minimize false alarms) |
-| **Recall** | (TP) / (TP + FN) | >0.90 (catch true conflicts) |
-| **F1 Score** | Harmonic mean of precision & recall | >0.92 |
-| **Lead Time** | Minutes of warning before conflict | >30 min (design goal) |
-| **False Alarm Rate** | Alerts per flight-hour | <0.1 |
-| **Calibration (Brier)** | Mean squared error of probability | <0.05 |
+| Metric                  | Definition                          | Target                        |
+| ----------------------- | ----------------------------------- | ----------------------------- |
+| **Precision**           | (TP) / (TP + FP)                    | >0.95 (minimize false alarms) |
+| **Recall**              | (TP) / (TP + FN)                    | >0.90 (catch true conflicts)  |
+| **F1 Score**            | Harmonic mean of precision & recall | >0.92                         |
+| **Lead Time**           | Minutes of warning before conflict  | >30 min (design goal)         |
+| **False Alarm Rate**    | Alerts per flight-hour              | <0.1                          |
+| **Calibration (Brier)** | Mean squared error of probability   | <0.05                         |
 
 ---
 
@@ -528,15 +527,15 @@ CONFIDENCE_THRESHOLD=0.7
 
 ## 🔮 Future Work
 
-| Feature | Priority | Effort |
-|---|---|---|
-| Wind & weather integration | High | Medium |
-| Airspace constraints (SIDs, STARs) | High | High |
-| Probabilistic trajectory ensembles | Medium | High |
-| Graph Neural Networks (GNN) for multi-aircraft | Medium | High |
-| ATC-certified UI (EUROCAE standards) | Medium | Very High |
-| Real-time ADS-B receiver integration | Low | Medium |
-| Mobile app for alerts | Low | Medium |
+| Feature                                        | Priority | Effort    |
+| ---------------------------------------------- | -------- | --------- |
+| Wind & weather integration                     | High     | Medium    |
+| Airspace constraints (SIDs, STARs)             | High     | High      |
+| Probabilistic trajectory ensembles             | Medium   | High      |
+| Graph Neural Networks (GNN) for multi-aircraft | Medium   | High      |
+| ATC-certified UI (EUROCAE standards)           | Medium   | Very High |
+| Real-time ADS-B receiver integration           | Low      | Medium    |
+| Mobile app for alerts                          | Low      | Medium    |
 
 ---
 
@@ -576,4 +575,3 @@ MIT License – see LICENSE file for details.
 ---
 
 **Last Updated:** December 2025 | **Status:** Active Development
-
