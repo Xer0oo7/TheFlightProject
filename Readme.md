@@ -1,4 +1,4 @@
-# ✈️ Flight Safety Alert: AI-Based Aircraft Proximity Conflict Prediction
+#  Flight Safety Alert: AI-Based Aircraft Proximity Conflict Prediction
 
 An advanced real-time conflict detection and early warning system for Air Traffic Control (ATC) that predicts aircraft separation violations up to **30 minutes in advance**.
 
@@ -6,7 +6,7 @@ An advanced real-time conflict detection and early warning system for Air Traffi
 
 ---
 
-## 📋 Table of Contents
+##  Table of Contents
 
 - [Overview](#overview)
 - [Project Goals](#project-goals)
@@ -23,7 +23,7 @@ An advanced real-time conflict detection and early warning system for Air Traffi
 
 ---
 
-## 📝 Overview
+##  Overview
 
 Current ATC conflict detection systems typically provide alerts only **minutes before** separation loss, limiting controllers' ability to apply preventive strategies. This project develops an **ML-powered predictive system** that identifies potential conflicts **30+ minutes in advance**.
 
@@ -39,7 +39,7 @@ Current ATC conflict detection systems typically provide alerts only **minutes b
 
 ---
 
-## 🎯 Project Goals
+##  Project Goals
 
 | Goal                                 | Priority     | Status         |
 | ------------------------------------ | ------------ | -------------- |
@@ -52,7 +52,7 @@ Current ATC conflict detection systems typically provide alerts only **minutes b
 
 ---
 
-## 📦 Key Features
+##  Key Features
 
 | Feature                      | Status | Description                                              |
 | ---------------------------- | ------ | -------------------------------------------------------- |
@@ -67,7 +67,7 @@ Current ATC conflict detection systems typically provide alerts only **minutes b
 
 ---
 
-## 🛫 System Architecture
+##  System Architecture
 
 ### High-Level Data Flow
 
@@ -122,7 +122,7 @@ Current ATC conflict detection systems typically provide alerts only **minutes b
 
 ---
 
-## ⚙️ Technology Stack
+##  Technology Stack
 
 | Component            | Technology                 | Purpose                                         |
 | -------------------- | -------------------------- | ----------------------------------------------- |
@@ -139,7 +139,7 @@ Current ATC conflict detection systems typically provide alerts only **minutes b
 
 ---
 
-## 🔧 Conflict Detection Engine
+##  Conflict Detection Engine
 
 ### Overview
 
@@ -504,7 +504,7 @@ CONFIDENCE_THRESHOLD=0.7
 
 ---
 
-## 🧪 Research Questions
+##  Research Questions
 
 1. **Accuracy:** How precisely can ML models predict conflicts 30+ minutes in advance?
 2. **Feature Importance:** Which input features (speed, heading, altitude, trajectory history) most impact prediction?
@@ -515,7 +515,7 @@ CONFIDENCE_THRESHOLD=0.7
 
 ---
 
-## 📈 Expected Outcomes
+##  Expected Outcomes
 
 - ✅ Production-ready conflict detection engine (C, lock-free, real-time)
 - ✅ Validated ML models with 30+ minute lookahead
@@ -539,7 +539,7 @@ CONFIDENCE_THRESHOLD=0.7
 
 ---
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions are welcome! Please:
 
@@ -551,7 +551,7 @@ Contributions are welcome! Please:
 
 ---
 
-## 📚 References
+##  References
 
 - **ADS-B Data:** [FlightRadar24 API](https://flightradar24.com/), [OpenSky Network](https://opensky-network.org/)
 - **ATC Standards:** ICAO Annex 11, EUROCAE ED-130
@@ -560,13 +560,13 @@ Contributions are welcome! Please:
 
 ---
 
-## 📄 License
+##  License
 
 MIT License – see LICENSE file for details.
 
 ---
 
-## 📧 Contact & Support
+##  Contact & Support
 
 **Project Lead:** Xer0oo7  
 **Repository:** https://github.com/Xer0oo7/TheFlightProject  
