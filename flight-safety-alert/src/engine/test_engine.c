@@ -73,18 +73,8 @@ static atomic_size_t pair_head = 0; /* next to consume */
 static atomic_size_t pair_tail = 0; /* next to produce */
 static atomic_bool pair_ready[QSIZE];
 
-#define RQSIZE 1024
-_Static_assert((RQSIZE & (RQSIZE - 1)) == 0, "RQSIZE must be power of two");
-/* Results queue stores indices + ConflictResult to avoid large copies */
-static ConflictResult results_queue[RQSIZE];
-static PairIdx results_pairs[RQSIZE];
-static atomic_size_t result_head = 0; /* next to consume by output */
-static atomic_size_t result_tail = 0; /* next to produce by consumers */
-static atomic_bool result_ready[RQSIZE];
-
 /* Control flags */
 static atomic_bool producer_done = ATOMIC_VAR_INIT(false);
-static atomic_bool work_done = ATOMIC_VAR_INIT(false); /* set when producer+consumers finished */
 
 /* Counter for pairs processed */
 static atomic_int pairs_processed = ATOMIC_VAR_INIT(0);
@@ -155,56 +145,7 @@ int pop_pair_indices(int *ia, int *ib)
     }
 }
 
-/* Push result */
-/* push result (lock-free, multiple producers allowed) */
-void push_result_indices(int ia, int ib, ConflictResult r)
-{
-    size_t mask = RQSIZE - 1;
-    size_t pos = atomic_fetch_add_explicit(&result_tail, 1, memory_order_acq_rel);
-    /* wait if buffer full */
-    while ((pos - atomic_load_explicit(&result_head, memory_order_acquire)) >= RQSIZE)
-    {
-        struct timespec ts = {0, 1000000};
-        nanosleep(&ts, NULL);
-    }
-    size_t idx = pos & mask;
-    results_pairs[idx].ia = ia;
-    results_pairs[idx].ib = ib;
-    results_queue[idx] = r;
-    atomic_store_explicit(&result_ready[idx], true, memory_order_release);
-}
 
-/* Pop result; returns 0 on success, -1 if producer_done and queue empty */
-int pop_result_indices(int *ia, int *ib, ConflictResult *rout)
-{
-    size_t mask = RQSIZE - 1;
-    while (1)
-    {
-        size_t head = atomic_load_explicit(&result_head, memory_order_relaxed);
-        size_t tail = atomic_load_explicit(&result_tail, memory_order_acquire);
-        if (head >= tail)
-        {
-            /* empty */
-            if (atomic_load_explicit(&work_done, memory_order_acquire))
-                return -1;
-            struct timespec ts = {0, 1000000};
-            nanosleep(&ts, NULL);
-            continue;
-        }
-        size_t pos = atomic_fetch_add_explicit(&result_head, 1, memory_order_acq_rel);
-        size_t idx = pos & mask;
-        while (!atomic_load_explicit(&result_ready[idx], memory_order_acquire))
-        {
-            struct timespec ts = {0, 500000};
-            nanosleep(&ts, NULL);
-        }
-        *ia = results_pairs[idx].ia;
-        *ib = results_pairs[idx].ib;
-        *rout = results_queue[idx];
-        atomic_store_explicit(&result_ready[idx], false, memory_order_release);
-        return 0;
-    }
-}
 
 /* "calculation" class equivalent */
 typedef struct
@@ -491,7 +432,7 @@ void *producer_thread(void *arg)
     return NULL;
 }
 
-/* Consumer: pop candidate pair, compute conflict, push result if conflict */
+/* Consumer: pop candidate pair, compute conflict, print result if conflict */
 void *consumer_thread(void *arg)
 {
     (void)arg;
@@ -507,28 +448,12 @@ void *consumer_thread(void *arg)
         ConflictResult r = compute_conflict(&calc, 9260.0, 305.0, 600.0);
         if (r.conflict)
         {
-            push_result_indices(ia, ib, r);
+            /* Print conflict directly from consumer thread */
+            printf("[ALERT] Conflict detected: TCPA=%.1f s, horiz=%.1f m, vert=%.1f m\n",
+                   r.tcpa_sec, r.dist_at_tcpa_m, r.alt_diff_at_tcpa_m);
+            printf("  Flight A pos at TCPA: (%.6f, %.6f, %.1f m)\n", r.pos1_lat_tcpa, r.pos1_lon_tcpa, r.pos1_alt_tcpa);
+            printf("  Flight B pos at TCPA: (%.6f, %.6f, %.1f m)\n", r.pos2_lat_tcpa, r.pos2_lon_tcpa, r.pos2_alt_tcpa);
         }
-    }
-    return NULL;
-}
-
-/* Output thread: print results until producer_done and results empty */
-void *output_thread(void *arg)
-{
-    (void)arg;
-    int ia, ib;
-    ConflictResult r;
-    while (1)
-    {
-        int ok = pop_result_indices(&ia, &ib, &r);
-        if (ok != 0)
-            break;
-        /* Print the conflict details (positions are already in result) */
-        printf("[ALERT] Conflict detected: TCPA=%.1f s, horiz=%.1f m, vert=%.1f m\n",
-               r.tcpa_sec, r.dist_at_tcpa_m, r.alt_diff_at_tcpa_m);
-        printf("  Flight A pos at TCPA: (%.6f, %.6f, %.1f m)\n", r.pos1_lat_tcpa, r.pos1_lon_tcpa, r.pos1_alt_tcpa);
-        printf("  Flight B pos at TCPA: (%.6f, %.6f, %.1f m)\n", r.pos2_lat_tcpa, r.pos2_lon_tcpa, r.pos2_alt_tcpa);
     }
     return NULL;
 }
@@ -580,7 +505,6 @@ int main(void)
         /* spawn threads */
         pthread_t prod_th;
         pthread_t consumer_ths[2];
-        pthread_t out_th;
 
         ProducerArgs pargs;
         pargs.flights = flights;
@@ -604,13 +528,6 @@ int main(void)
             }
         }
 
-        /* start output thread */
-        if (pthread_create(&out_th, NULL, output_thread, NULL) != 0)
-        {
-            fprintf(stderr, "Failed to create output thread\n");
-            return 1;
-        }
-
         /* wait for producer */
         pthread_join(prod_th, NULL);
 
@@ -618,13 +535,16 @@ int main(void)
         for (int i = 0; i < 2; ++i)
             pthread_join(consumer_ths[i], NULL);
 
-        /* At this point, consumers have finished producing results; notify output thread to finish when queue drained */
-        atomic_store_explicit(&work_done, true, memory_order_release);
-        pthread_join(out_th, NULL);
-
         gettimeofday(&end_total, NULL);
         double elapsed = (end_total.tv_sec - start_total.tv_sec) + (end_total.tv_usec - start_total.tv_usec) / 1000000.0;
-        printf("Iteration %d: %.6f seconds\n", iter + 1, elapsed);
+        int pairs_proc = atomic_load(&pairs_processed);
+        printf("Iteration %d: %.6f seconds (%d pairs processed)\n", iter + 1, elapsed, pairs_proc);
+        
+        /* Reset atomic counters for next iteration */
+        atomic_store_explicit(&producer_done, false, memory_order_release);
+        atomic_store_explicit(&pair_head, 0, memory_order_release);
+        atomic_store_explicit(&pair_tail, 0, memory_order_release);
+        atomic_store(&pairs_processed, 0);
     }
 
     /* Done */
