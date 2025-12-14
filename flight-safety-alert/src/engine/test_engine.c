@@ -59,19 +59,20 @@ typedef struct
     Flight b;
 } Pair;
 
-/* Lightweight pair of indices to avoid copying Flight structs between threads */
+/* Lightweight pair of indices with priority (TCPA) to avoid copying Flight structs between threads */
 typedef struct
 {
     int ia;
     int ib;
+    double tcpa; /* Time to Closest Point of Approach - used for priority */
 } PairIdx;
-/* Lock-free circular queue (ring buffer) for PairIdx using C11 atomics */
+
+/* Lock-free priority queue (min-heap) for PairIdx using C11 atomics */
 #define QSIZE 1024
 _Static_assert((QSIZE & (QSIZE - 1)) == 0, "QSIZE must be power of two");
-static PairIdx queue_pairs[QSIZE];
-static atomic_size_t pair_head = 0; /* next to consume */
-static atomic_size_t pair_tail = 0; /* next to produce */
-static atomic_bool pair_ready[QSIZE];
+static PairIdx heap_pairs[QSIZE];
+static atomic_size_t heap_size = ATOMIC_VAR_INIT(0); /* current number of elements */
+static pthread_mutex_t heap_lock = PTHREAD_MUTEX_INITIALIZER; /* protects heap structure during add/remove */
 
 /* Control flags */
 static atomic_bool producer_done = ATOMIC_VAR_INIT(false);
@@ -83,64 +84,117 @@ static atomic_int pairs_processed = ATOMIC_VAR_INIT(0);
 static Flight *g_flights = NULL;
 static int g_n_flights = 0;
 
-/* Helper: push pair into queue (blocks if full) */
-/* push pair by indices (lock-free) -- single producer expected
-   waits (spins + yields) if buffer is full */
-void push_pair_indices(int ia, int ib)
+/* Min-heap helper: swap two elements */
+static inline void heap_swap(size_t i, size_t j)
 {
-    size_t mask = QSIZE - 1;
-    size_t pos;
-    while (1)
-    {
-        size_t tail = atomic_load_explicit(&pair_tail, memory_order_relaxed);
-        size_t head = atomic_load_explicit(&pair_head, memory_order_acquire);
-        if ((tail - head) >= QSIZE)
-        {
-            /* buffer full, yield briefly */
-            struct timespec ts = {0, 1000000}; /* 1ms */
-            nanosleep(&ts, NULL);
-            continue;
-        }
-        /* reserve slot (single producer, relaxed is ok) */
-        pos = tail;
-        atomic_store_explicit(&pair_tail, tail + 1, memory_order_release);
-        break;
-    }
-    size_t idx = pos & mask;
-    queue_pairs[idx].ia = ia;
-    queue_pairs[idx].ib = ib;
-    atomic_store_explicit(&pair_ready[idx], true, memory_order_release);
+    PairIdx tmp = heap_pairs[i];
+    heap_pairs[i] = heap_pairs[j];
+    heap_pairs[j] = tmp;
 }
 
-/* Helper: pop pair from queue, returns 0 on success, -1 if producer_done and empty */
-int pop_pair_indices(int *ia, int *ib)
+/* Min-heap helper: bubble up (maintain heap property after insertion) */
+static inline void heap_bubble_up(size_t idx)
 {
-    size_t mask = QSIZE - 1;
+    while (idx > 0)
+    {
+        size_t parent = (idx - 1) / 2;
+        if (heap_pairs[idx].tcpa < heap_pairs[parent].tcpa)
+        {
+            heap_swap(idx, parent);
+            idx = parent;
+        }
+        else
+            break;
+    }
+}
+
+/* Min-heap helper: bubble down (maintain heap property after deletion) */
+static inline void heap_bubble_down(size_t idx)
+{
+    size_t size = atomic_load(&heap_size);
     while (1)
     {
-        size_t head = atomic_load_explicit(&pair_head, memory_order_relaxed);
-        size_t tail = atomic_load_explicit(&pair_tail, memory_order_acquire);
-        if (head >= tail)
+        size_t smallest = idx;
+        size_t left = 2 * idx + 1;
+        size_t right = 2 * idx + 2;
+
+        if (left < size && heap_pairs[left].tcpa < heap_pairs[smallest].tcpa)
+            smallest = left;
+        if (right < size && heap_pairs[right].tcpa < heap_pairs[smallest].tcpa)
+            smallest = right;
+
+        if (smallest != idx)
         {
+            heap_swap(idx, smallest);
+            idx = smallest;
+        }
+        else
+            break;
+    }
+}
+
+/* Helper: push pair with computed TCPA into priority queue (thread-safe with mutex) */
+void push_pair_indices(int ia, int ib, double tcpa)
+{
+    pthread_mutex_lock(&heap_lock);
+    
+    size_t current_size = atomic_load(&heap_size);
+    if (current_size >= QSIZE)
+    {
+        /* heap full, wait and retry */
+        pthread_mutex_unlock(&heap_lock);
+        struct timespec ts = {0, 1000000}; /* 1ms */
+        nanosleep(&ts, NULL);
+        push_pair_indices(ia, ib, tcpa); /* retry */
+        return;
+    }
+
+    /* insert at end and bubble up */
+    heap_pairs[current_size].ia = ia;
+    heap_pairs[current_size].ib = ib;
+    heap_pairs[current_size].tcpa = tcpa;
+    atomic_store(&heap_size, current_size + 1);
+    heap_bubble_up(current_size);
+
+    pthread_mutex_unlock(&heap_lock);
+}
+
+/* Helper: pop pair with minimum TCPA from priority queue, returns 0 on success, -1 if empty and producer_done */
+int pop_pair_indices(int *ia, int *ib, double *tcpa)
+{
+    while (1)
+    {
+        pthread_mutex_lock(&heap_lock);
+        
+        size_t current_size = atomic_load(&heap_size);
+        if (current_size == 0)
+        {
+            pthread_mutex_unlock(&heap_lock);
+            
             if (atomic_load_explicit(&producer_done, memory_order_acquire))
                 return -1;
+            
             /* empty: wait briefly */
             struct timespec ts = {0, 1000000};
             nanosleep(&ts, NULL);
             continue;
         }
-        size_t pos = atomic_fetch_add_explicit(&pair_head, 1, memory_order_acq_rel);
-        size_t idx = pos & mask;
-        /* wait until producer marks this slot ready */
-        while (!atomic_load_explicit(&pair_ready[idx], memory_order_acquire))
+
+        /* extract minimum (root) */
+        *ia = heap_pairs[0].ia;
+        *ib = heap_pairs[0].ib;
+        *tcpa = heap_pairs[0].tcpa;
+
+        /* move last element to root and bubble down */
+        current_size--;
+        if (current_size > 0)
         {
-            struct timespec ts = {0, 500000}; /* 0.5ms */
-            nanosleep(&ts, NULL);
+            heap_pairs[0] = heap_pairs[current_size];
+            heap_bubble_down(0);
         }
-        /* read and clear ready flag */
-        *ia = queue_pairs[idx].ia;
-        *ib = queue_pairs[idx].ib;
-        atomic_store_explicit(&pair_ready[idx], false, memory_order_release);
+        atomic_store(&heap_size, current_size);
+
+        pthread_mutex_unlock(&heap_lock);
         return 0;
     }
 }
@@ -383,7 +437,7 @@ typedef struct
     double proximity_thresh_m; /* producer threshold to enqueue candidate pairs */
 } ProducerArgs;
 
-/* Producer: scans all pairs once and enqueues pairs within proximity */
+/* Producer: scans all pairs once, computes TCPA, and enqueues pairs with priority */
 void *producer_thread(void *arg)
 {
     ProducerArgs *pargs = (ProducerArgs *)arg;
@@ -406,7 +460,7 @@ void *producer_thread(void *arg)
         states[i] = project_to_tref(&tmp, flights[i], true);
     }
 
-    /* Enqueue candidate pairs whose horizontal distance <= proximity */
+    /* Enqueue candidate pairs with computed TCPA as priority */
     for (int i = 0; i < n; ++i)
     {
         for (int j = i + 1; j < n; ++j)
@@ -416,8 +470,24 @@ void *producer_thread(void *arg)
             double d = hypot(dx, dy);
             if (d <= proximity)
             {
-                /* push indices only to avoid copying Flight structs */
-                push_pair_indices(i, j);
+                /* Compute TCPA for priority ordering */
+                double dvx = states[i].vx - states[j].vx;
+                double dvy = states[i].vy - states[j].vy;
+                double v_mag_sq = dvx * dvx + dvy * dvy;
+                
+                double tcpa = 600.0; /* default to horizon if v_mag_sq near zero */
+                if (v_mag_sq > EPS)
+                {
+                    double dot_prod = dx * dvx + dy * dvy;
+                    tcpa = -(dot_prod / v_mag_sq);
+                    if (tcpa < 0.0)
+                        tcpa = 0.0;
+                    if (tcpa > 600.0)
+                        tcpa = 600.0;
+                }
+                
+                /* push indices with TCPA priority */
+                push_pair_indices(i, j, tcpa);
             }
         }
     }
@@ -432,12 +502,13 @@ void *producer_thread(void *arg)
     return NULL;
 }
 
-/* Consumer: pop candidate pair, compute conflict, print result if conflict */
+/* Consumer: pop candidate pair (prioritized by TCPA), compute conflict, print result if conflict */
 void *consumer_thread(void *arg)
 {
     (void)arg;
     int ia, ib;
-    while (pop_pair_indices(&ia, &ib) == 0)
+    double tcpa_priority;
+    while (pop_pair_indices(&ia, &ib, &tcpa_priority) == 0)
     {
         atomic_fetch_add(&pairs_processed, 1);
         /* Access flights by index to avoid copying */
@@ -449,8 +520,8 @@ void *consumer_thread(void *arg)
         if (r.conflict)
         {
             /* Print conflict directly from consumer thread */
-            printf("[ALERT] Conflict detected: TCPA=%.1f s, horiz=%.1f m, vert=%.1f m\n",
-                   r.tcpa_sec, r.dist_at_tcpa_m, r.alt_diff_at_tcpa_m);
+            printf("[ALERT] Conflict detected: TCPA=%.1f s (priority=%.1f s), horiz=%.1f m, vert=%.1f m\n",
+                   r.tcpa_sec, tcpa_priority, r.dist_at_tcpa_m, r.alt_diff_at_tcpa_m);
             printf("  Flight A pos at TCPA: (%.6f, %.6f, %.1f m)\n", r.pos1_lat_tcpa, r.pos1_lon_tcpa, r.pos1_alt_tcpa);
             printf("  Flight B pos at TCPA: (%.6f, %.6f, %.1f m)\n", r.pos2_lat_tcpa, r.pos2_lon_tcpa, r.pos2_alt_tcpa);
         }
@@ -542,8 +613,7 @@ int main(void)
         
         /* Reset atomic counters for next iteration */
         atomic_store_explicit(&producer_done, false, memory_order_release);
-        atomic_store_explicit(&pair_head, 0, memory_order_release);
-        atomic_store_explicit(&pair_tail, 0, memory_order_release);
+        atomic_store(&heap_size, 0);
         atomic_store(&pairs_processed, 0);
     }
 
