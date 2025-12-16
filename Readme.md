@@ -100,9 +100,9 @@ Current ATC conflict detection systems typically provide alerts only **minutes b
                              ▼
 ┌─────────────────────────────────────────────────────────────┐
 │         Conflict Detection Engine (C + pthreads)            │
-│  • Producer: Filter proximity candidates                   │
-│  • Consumers: Compute TCPA/CPA per pair                    │
-│  • Output: Conflict alerts to results queue                │
+│  • Producer: Filter proximity candidates + compute TCPA     │
+│  • Priority Queue: Min-heap ordered by TCPA (earliest first)│
+│  • Consumers: Pop by priority, compute & print alerts       │
 └────────────────────────────┬────────────────────────────────┘
                              │
                              ▼
@@ -130,7 +130,7 @@ Current ATC conflict detection systems typically provide alerts only **minutes b
 | **Data Processing**  | NumPy, Pandas              | Trajectory arrays, feature engineering          |
 | **Geospatial**       | H3, GeoPy, SciPy           | Spatial indexing, distance calculations         |
 | **ML Frameworks**    | XGBoost, LightGBM, PyTorch | Model training & inference                      |
-| **Concurrency (C)**  | pthreads, C11 Atomics      | Lock-free ring buffers for real-time processing |
+| **Concurrency (C)**  | pthreads, C11 Atomics      | Priority min-heap (mutex-protected) + atomics   |
 | **Web API**          | Flask / FastAPI            | Alert service & data endpoints                  |
 | **Frontend**         | React, Mapbox/Leaflet      | ATC dashboard visualization                     |
 | **Database**         | PostgreSQL (PostGIS)       | Trajectory history, alerts                      |
@@ -143,9 +143,15 @@ Current ATC conflict detection systems typically provide alerts only **minutes b
 
 ### Overview
 
-The **conflict detection engine** (`src/engine/test_engine.c`) is a high-performance C implementation using **lock-free concurrent queues** with C11 atomics. It processes all candidate flight pairs to compute time-to-closest-approach (TCPA) and detect separation violations in real-time.
+The **conflict detection engine** (`src/engine/test_engine.c`) is a high-performance C implementation using a **priority queue (min-heap)** to schedule candidate pairs by earliest TCPA. It uses pthreads for concurrency and C11 atomics for lightweight counters/flags, with a small mutex-protected critical section for heap operations. Consumers print alerts directly (no separate output thread).
 
-**Key Achievement:** Sub-millisecond latency per pair with zero mutex contention.
+**Key Achievement:** Prioritized processing of imminent conflicts with low latency and minimal lock contention.
+
+### Recent Changes
+
+- Replaced FIFO ring buffer with a **min-heap priority queue** keyed by TCPA.
+- Removed the **result queue** and **output thread**; consumers now print alerts directly.
+- Preserved multi-consumer parallelism with small, bounded critical sections.
 
 ### Architecture
 
@@ -155,50 +161,36 @@ The **conflict detection engine** (`src/engine/test_engine.c`) is a high-perform
 ┌──────────────────────────────────────────────────────────────┐
 │ Producer Thread                                              │
 │ ─ Precomputes states at reference time for all flights      │
-│ ─ Scans all pairs for proximity (< 10 km)                   │
-│ ─ Enqueues candidate pairs into lock-free ring buffer       │
+│ ─ Scans pairs for proximity (< 10 km)                       │
+│ ─ Computes TCPA and enqueues into priority queue            │
 └────────────────────┬─────────────────────────────────────────┘
-                     │
-                     ▼
-        ┌────────────────────────────┐
-        │  Lock-Free Pair Queue      │
-        │  (QSIZE=1024, C11 atomics) │
-        └────────────────────────────┘
-                     │
-        ┌────────────┴────────────┬────────────┐
-        ▼                         ▼            ▼
+         │
+         ▼
+  ┌────────────────────────────┐
+  │  Priority Queue (Min-Heap) │
+  │  Key: TCPA (earliest first)│
+  └────────────────────────────┘
+         │
+  ┌────────────┴────────────┬────────────┐
+  ▼                         ▼            ▼
 ┌──────────────────┐     ┌──────────────────┐
-│ Consumer Thread 1│     │ Consumer Thread 2│  (can scale to N)
-│ ─ Pop pair      │     │ ─ Pop pair       │
-│ ─ Compute TCPA  │     │ ─ Compute TCPA   │
-│ ─ Check conflict│     │ ─ Check conflict │
-│ ─ Push results  │     │ ─ Push results   │
+│ Consumer Thread 1│     │ Consumer Thread 2│  (scale to N)
+│ ─ Pop by priority│     │ ─ Pop by priority│
+│ ─ Compute TCPA   │     │ ─ Compute TCPA    │
+│ ─ Check conflict │     │ ─ Check conflict  │
+│ ─ Print alert    │     │ ─ Print alert     │
 └──────────────────┘     └──────────────────┘
-        │                       │
-        └───────────┬───────────┘
-                    ▼
-        ┌────────────────────────────┐
-        │ Lock-Free Result Queue     │
-        │ (RQSIZE=1024, C11 atomics) │
-        └────────────────────────────┘
-                    │
-                    ▼
-        ┌──────────────────────────────┐
-        │ Output Thread                │
-        │ ─ Pop conflict results       │
-        │ ─ Print alerts & metrics     │
-        └──────────────────────────────┘
 ```
 
-#### Lock-Free Implementation Details
+#### Concurrency Details
 
-| Component           | Implementation                                 | Benefits                                       |
-| ------------------- | ---------------------------------------------- | ---------------------------------------------- |
-| **Pair Queue**      | C11 atomic ring buffer (power-of-2 size)       | Zero-copy indices only; no mutex overhead      |
-| **Result Queue**    | C11 atomic ring buffer + per-slot ready flags  | Multiple producers (consumers) supported       |
-| **Synchronization** | `atomic_load/store` with memory barriers       | Wait-free reads; short nanosleep on contention |
-| **Memory Order**    | `memory_order_acquire`, `memory_order_release` | Prevents reordering; ensures visibility        |
-| **Scalability**     | O(n) pairs → single producer, N consumers      | Linear speedup with consumer count             |
+| Component           | Implementation                                         | Benefits                                             |
+| ------------------- | ------------------------------------------------------ | ---------------------------------------------------- |
+| **Pair Queue**      | Min-heap priority queue (TCPA), mutex-protected        | Prioritizes imminent conflicts; minimal contention   |
+| **Result Handling** | Direct print from consumers (no result queue/thread)   | Lower latency; simplified pipeline                   |
+| **Synchronization** | pthread mutex for heap ops; C11 atomics for flags/cnts | Small critical sections; predictable performance     |
+| **Memory Order**    | Atomic loads/stores for `producer_done`, counters      | Correct visibility without heavy synchronization     |
+| **Scalability**     | Single producer, N consumers                           | Scales with number of consumer threads               |
 
 ### Key Algorithms
 
@@ -251,13 +243,12 @@ Conflict = TRUE if:
 
 ### Performance Characteristics
 
-| Metric                    | Target                          | Implementation Notes                |
-| ------------------------- | ------------------------------- | ----------------------------------- |
-| **Pair throughput**       | >10,000 pairs/sec               | Lock-free; minimal CPU cache misses |
-| **Latency (per pair)**    | <100 μs                         | Includes TCPA, CPA, conflict check  |
-| **Memory (pair queue)**   | ~80 KB (1024 pairs × 2 ints)    | Tiny; fits in L3 cache              |
-| **Memory (result queue)** | ~800 KB (1024 × ConflictResult) | Acceptable for batch results        |
-| **Thread scalability**    | Linear (1–8 consumers)          | Minimal lock contention             |
+| Metric                 | Target/Goal                    | Implementation Notes                         |
+| ---------------------- | ----------------------------- | -------------------------------------------- |
+| **Pair throughput**    | >10,000 pairs/sec             | Prioritized scheduling; brief heap locking   |
+| **Latency (per pair)** | <100 μs                       | TCPA/CPA + conflict check                    |
+| **Memory (queue)**     | O(QSIZE) heap storage         | Bounded min-heap (default QSIZE=1024)        |
+| **Thread scalability** | Linear (1–N consumers)        | Small critical sections; mostly parallel work |
 
 ### Code Example: Using the Engine
 
@@ -352,8 +343,8 @@ flight-safety-alert/
 │   │
 │   ├── engine/
 │   │   ├── test_engine.c          # ⭐ HIGH-PERFORMANCE conflict detector
-│   │   │                           #    Lock-free C11 atomics, pthreads
-│   │   │                           #    Producer/Consumer/Output pipeline
+│   │   │                           #    Pthreads + C11 atomics
+│   │   │                           #    Producer + N Consumers, priority queue (min-heap)
 │   │   │                           #    TCPA/CPA computation
 │   │   │                           #    Conflict detection (5 NM / 1000 ft)
 │   │   ├── test_engine.py         # Python reference implementation
