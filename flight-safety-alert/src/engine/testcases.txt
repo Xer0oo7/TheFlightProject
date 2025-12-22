@@ -1,0 +1,229 @@
+FLIGHT COLLISION DETECTION TEST CASES
+======================================
+
+FORMAT: lat, lon, alt_m, speed_m_s (knots), heading_deg, vertical_rate_m_s, timestamp_s
+
+THRESHOLDS:
+- Horizontal: 9260.0 m (~5 nautical miles)
+- Vertical: 305.0 m (~1000 feet)
+- Time Horizon: 600 seconds (10 minutes)
+
+====================================================================================
+TEST CASE 1: DIRECT HEAD-ON COLLISION (GUARANTEED CONFLICT)
+Description: Two aircraft at same altitude flying directly toward each other
+Expected: CONFLICT detected
+====================================================================================
+40.6413, -73.7781, 3000.0, 250.0, 90.0, 0.0, 1000.0
+40.6413, -73.6781, 3000.0, 250.0, 270.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 2: PERPENDICULAR INTERSECTION (HIGH RISK)
+Description: Two aircraft crossing paths at 90 degrees, same altitude
+Expected: CONFLICT detected at intersection point
+====================================================================================
+40.6413, -73.7781, 5000.0, 230.0, 0.0, 0.0, 1000.0
+40.5413, -73.8781, 5000.0, 230.0, 90.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 3: VERTICAL SEPARATION ONLY (NO HORIZONTAL CONFLICT)
+Description: Same horizontal position but different altitudes (safe vertical separation)
+Expected: NO CONFLICT (altitude difference > 305m)
+====================================================================================
+40.6413, -73.7781, 3000.0, 250.0, 45.0, 0.0, 1000.0
+40.6413, -73.7781, 3500.0, 250.0, 45.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 4: CONVERGING WITH CLIMB (MARGINAL VERTICAL SEPARATION)
+Description: Two aircraft converging horizontally, one climbing
+Expected: Depends on timing - potential CONFLICT
+====================================================================================
+40.6413, -73.7781, 3000.0, 250.0, 90.0, 5.0, 1000.0
+40.6413, -73.6781, 3200.0, 250.0, 270.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 5: OVERTAKING SCENARIO (SAME DIRECTION)
+Description: Faster aircraft catching slower one from behind, same altitude
+Expected: CONFLICT if speed difference allows closure within horizon
+====================================================================================
+40.6413, -73.7781, 6000.0, 220.0, 45.0, 0.0, 1000.0
+40.5913, -73.8281, 6000.0, 280.0, 45.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 6: PARALLEL FLIGHTS (SAFE LATERAL SEPARATION)
+Description: Aircraft flying parallel with adequate lateral separation
+Expected: NO CONFLICT
+====================================================================================
+40.6413, -73.7781, 4000.0, 250.0, 0.0, 0.0, 1000.0
+40.6413, -73.6500, 4000.0, 250.0, 0.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 7: DIVERGING FLIGHTS (MOVING APART)
+Description: Aircraft moving away from each other
+Expected: NO CONFLICT
+====================================================================================
+40.6413, -73.7781, 7000.0, 250.0, 0.0, 0.0, 1000.0
+40.6413, -73.7781, 7000.0, 250.0, 180.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 8: NEAR MISS AT THRESHOLD (EDGE CASE)
+Description: Aircraft passing just outside horizontal threshold
+Expected: NO CONFLICT (barely safe)
+====================================================================================
+40.6413, -73.7781, 8000.0, 250.0, 90.0, 0.0, 1000.0
+40.6413, -73.6000, 8050.0, 250.0, 270.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 9: CROSSING WITH DESCENT (VERTICAL CONFLICT RISK)
+Description: One aircraft descending into path of another
+Expected: CONFLICT if descent rate causes convergence
+====================================================================================
+40.6413, -73.7781, 8000.0, 250.0, 90.0, -10.0, 1000.0
+40.6413, -73.6781, 7700.0, 250.0, 270.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 10: COMPLEX MULTI-AIRCRAFT SCENARIO (5 AIRCRAFT)
+Description: Multiple aircraft in congested airspace with various trajectories
+Expected: Multiple potential conflicts
+====================================================================================
+40.6413, -73.7781, 5000.0, 250.0, 45.0, 0.0, 1000.0
+40.6513, -73.7681, 5050.0, 240.0, 225.0, 0.0, 1000.0
+40.6313, -73.7681, 5020.0, 260.0, 135.0, 2.0, 1000.0
+40.6413, -73.7581, 4980.0, 245.0, 315.0, -1.5, 1000.0
+40.6513, -73.7881, 5010.0, 255.0, 90.0, 0.5, 1000.0
+
+====================================================================================
+TEST CASE 11: EXTREME SPEED DIFFERENTIAL
+Description: Very slow and very fast aircraft on converging paths
+Expected: CONFLICT timing analysis
+====================================================================================
+40.6413, -73.7781, 9000.0, 150.0, 90.0, 0.0, 1000.0
+40.6413, -73.6781, 9000.0, 450.0, 270.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 12: VERTICAL CHASE (SAME HORIZONTAL, VERTICAL CLOSURE)
+Description: One aircraft above another, descending toward it
+Expected: CONFLICT if descent brings within vertical threshold
+====================================================================================
+40.6413, -73.7781, 10000.0, 250.0, 45.0, -8.0, 1000.0
+40.6413, -73.7781, 9500.0, 250.0, 45.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 13: GLANCING ANGLE (SHALLOW INTERSECTION)
+Description: Aircraft paths intersecting at shallow angle
+Expected: Extended time near threshold - potential CONFLICT
+====================================================================================
+40.6413, -73.7781, 11000.0, 250.0, 30.0, 0.0, 1000.0
+40.6213, -73.7781, 11020.0, 250.0, 40.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 14: HOLDING PATTERN INTERSECTION
+Description: One aircraft in holding pattern, another crossing through
+Expected: CONFLICT at intersection
+====================================================================================
+40.6413, -73.7781, 6000.0, 180.0, 0.0, 0.0, 1000.0
+40.6500, -73.7781, 6030.0, 250.0, 180.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 15: STAGGERED ALTITUDES WITH VERTICAL RATES
+Description: Aircraft at different altitudes both changing altitude
+Expected: Complex - depends on vertical rate convergence
+====================================================================================
+40.6413, -73.7781, 12000.0, 250.0, 90.0, -5.0, 1000.0
+40.6413, -73.6781, 11800.0, 250.0, 270.0, 3.0, 1000.0
+
+====================================================================================
+TEST CASE 16: DISTANT AIRCRAFT (WELL SEPARATED)
+Description: Aircraft far apart with no convergence risk
+Expected: NO CONFLICT
+====================================================================================
+40.6413, -73.7781, 13000.0, 250.0, 45.0, 0.0, 1000.0
+42.0000, -75.0000, 13000.0, 250.0, 180.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 17: MAXIMUM ALTITUDE DIFFERENTIAL
+Description: Same horizontal position but maximum safe vertical separation
+Expected: NO CONFLICT (just beyond threshold)
+====================================================================================
+40.6413, -73.7781, 14000.0, 250.0, 0.0, 0.0, 1000.0
+40.6413, -73.7781, 14400.0, 250.0, 0.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 18: STATIONARY vs MOVING (ZERO SPEED EDGE CASE)
+Description: One aircraft stationary (hovering), another approaching
+Expected: CONFLICT if within thresholds
+====================================================================================
+40.6413, -73.7781, 1500.0, 0.0, 0.0, 0.0, 1000.0
+40.6313, -73.7781, 1500.0, 200.0, 0.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 19: RAPID DESCENT CONFLICT
+Description: Aircraft in emergency descent crossing multiple flight levels
+Expected: Multiple potential conflicts
+====================================================================================
+40.6413, -73.7781, 15000.0, 250.0, 45.0, -25.0, 1000.0
+40.6513, -73.7681, 12000.0, 240.0, 225.0, 0.0, 1000.0
+40.6313, -73.7681, 10000.0, 260.0, 135.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 20: CIRCULAR CONVERGENCE (MULTIPLE DIRECTIONS)
+Description: Aircraft converging from all cardinal directions
+Expected: Multiple conflicts at center point
+====================================================================================
+40.7413, -73.7781, 16000.0, 250.0, 180.0, 0.0, 1000.0
+40.5413, -73.7781, 16000.0, 250.0, 0.0, 0.0, 1000.0
+40.6413, -73.8781, 16000.0, 250.0, 90.0, 0.0, 1000.0
+40.6413, -73.6781, 16000.0, 250.0, 270.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 21: TIME HORIZON BOUNDARY TEST
+Description: Conflict occurring exactly at time horizon limit (600s)
+Expected: Edge case - may or may not trigger based on implementation
+====================================================================================
+40.6413, -73.7781, 17000.0, 100.0, 90.0, 0.0, 1000.0
+40.6413, -72.7000, 17000.0, 100.0, 270.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 22: MINIMUM SEPARATION VIOLATION (CRITICAL)
+Description: Aircraft already within separation standards
+Expected: IMMEDIATE CONFLICT (TCPA near zero)
+====================================================================================
+40.6413, -73.7781, 18000.0, 250.0, 45.0, 0.0, 1000.0
+40.6420, -73.7775, 18050.0, 250.0, 225.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 23: ALTITUDE TRANSITION CONFLICT
+Description: Aircraft at same level during altitude change
+Expected: Transient CONFLICT during level-off
+====================================================================================
+40.6413, -73.7781, 19000.0, 250.0, 90.0, 0.0, 1000.0
+40.6413, -73.6781, 18900.0, 250.0, 270.0, 3.0, 1000.0
+
+====================================================================================
+TEST CASE 24: WIDE TURN INTERSECTION
+Description: Aircraft on curving paths (simulated by heading changes)
+Expected: Complex trajectory intersection
+====================================================================================
+40.6413, -73.7781, 20000.0, 250.0, 45.0, 0.0, 1000.0
+40.6313, -73.7681, 20000.0, 250.0, 135.0, 0.0, 1000.0
+
+====================================================================================
+TEST CASE 25: EXTREME VERTICAL RATES (BOTH CLIMBING)
+Description: Both aircraft climbing rapidly at similar altitudes
+Expected: Vertical separation maintained or violated based on rates
+====================================================================================
+40.6413, -73.7781, 21000.0, 250.0, 90.0, 15.0, 1000.0
+40.6413, -73.6781, 21200.0, 250.0, 270.0, 12.0, 1000.0
+
+====================================================================================
+
+USAGE NOTES:
+1. Each test case can be extracted as a separate Flight array in C code
+2. Test cases cover: head-on, perpendicular, parallel, overtaking, diverging scenarios
+3. Edge cases include: zero speed, extreme speeds, vertical limits, time horizon boundaries
+4. Some test cases designed to be clear conflicts, others clear non-conflicts, some marginal
+5. Multi-aircraft scenarios test scalability and multiple simultaneous conflicts
+6. Vertical rate tests validate 3D conflict detection capabilities
+
+IMPLEMENTATION SUGGESTION:
+Create separate Flight arrays for each test case, run the conflict detection engine,
+and compare results against expected outcomes to validate correctness.
