@@ -7,6 +7,7 @@
 #include <sched.h>
 #include <sys/time.h>
 #include <pthread.h>
+#include <string.h>
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
@@ -71,7 +72,7 @@ typedef struct
 #define QSIZE 1024
 _Static_assert((QSIZE & (QSIZE - 1)) == 0, "QSIZE must be power of two");
 static PairIdx heap_pairs[QSIZE];
-static atomic_size_t heap_size = ATOMIC_VAR_INIT(0); /* current number of elements */
+static atomic_size_t heap_size = ATOMIC_VAR_INIT(0);          /* current number of elements */
 static pthread_mutex_t heap_lock = PTHREAD_MUTEX_INITIALIZER; /* protects heap structure during add/remove */
 
 /* Control flags */
@@ -83,6 +84,9 @@ static atomic_int pairs_processed = ATOMIC_VAR_INIT(0);
 /* Global flights pointer for consumers/output to access without copying */
 static Flight *g_flights = NULL;
 static int g_n_flights = 0;
+
+/* Global flag for conflict detection */
+static atomic_bool conflict_detected = ATOMIC_VAR_INIT(false);
 
 /* Min-heap helper: swap two elements */
 static inline void heap_swap(size_t i, size_t j)
@@ -137,7 +141,7 @@ static inline void heap_bubble_down(size_t idx)
 void push_pair_indices(int ia, int ib, double tcpa)
 {
     pthread_mutex_lock(&heap_lock);
-    
+
     size_t current_size = atomic_load(&heap_size);
     if (current_size >= QSIZE)
     {
@@ -165,15 +169,15 @@ int pop_pair_indices(int *ia, int *ib, double *tcpa)
     while (1)
     {
         pthread_mutex_lock(&heap_lock);
-        
+
         size_t current_size = atomic_load(&heap_size);
         if (current_size == 0)
         {
             pthread_mutex_unlock(&heap_lock);
-            
+
             if (atomic_load_explicit(&producer_done, memory_order_acquire))
                 return -1;
-            
+
             /* empty: wait briefly */
             struct timespec ts = {0, 1000000};
             nanosleep(&ts, NULL);
@@ -198,8 +202,6 @@ int pop_pair_indices(int *ia, int *ib, double *tcpa)
         return 0;
     }
 }
-
-
 
 /* "calculation" class equivalent */
 typedef struct
@@ -474,7 +476,7 @@ void *producer_thread(void *arg)
                 double dvx = states[i].vx - states[j].vx;
                 double dvy = states[i].vy - states[j].vy;
                 double v_mag_sq = dvx * dvx + dvy * dvy;
-                
+
                 double tcpa = 600.0; /* default to horizon if v_mag_sq near zero */
                 if (v_mag_sq > EPS)
                 {
@@ -485,7 +487,7 @@ void *producer_thread(void *arg)
                     if (tcpa > 600.0)
                         tcpa = 600.0;
                 }
-                
+
                 /* push indices with TCPA priority */
                 push_pair_indices(i, j, tcpa);
             }
@@ -519,11 +521,8 @@ void *consumer_thread(void *arg)
         ConflictResult r = compute_conflict(&calc, 9260.0, 305.0, 600.0);
         if (r.conflict)
         {
-            /* Print conflict directly from consumer thread */
-            printf("[ALERT] Conflict detected: TCPA=%.1f s (priority=%.1f s), horiz=%.1f m, vert=%.1f m\n",
-                   r.tcpa_sec, tcpa_priority, r.dist_at_tcpa_m, r.alt_diff_at_tcpa_m);
-            printf("  Flight A pos at TCPA: (%.6f, %.6f, %.1f m)\n", r.pos1_lat_tcpa, r.pos1_lon_tcpa, r.pos1_alt_tcpa);
-            printf("  Flight B pos at TCPA: (%.6f, %.6f, %.1f m)\n", r.pos2_lat_tcpa, r.pos2_lon_tcpa, r.pos2_alt_tcpa);
+            printf("Conflict detected for pair %d %d\n", ia, ib);
+            atomic_store(&conflict_detected, true);
         }
     }
     return NULL;
@@ -553,33 +552,81 @@ Flight worst_case[10] = {
     {.lat = 40.6390, .lon = -73.7820, .alt_m = 3045.0, .speed_m_s = 245.0, .heading_deg = 80.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0},
     {.lat = 40.6450, .lon = -73.7770, .alt_m = 3005.0, .speed_m_s = 255.0, .heading_deg = 10.0, .vertical_rate_m_s = 0.0, .timestamp_s = 1000.0}};
 
+/* Test case structure */
+typedef struct
+{
+    char expected[256];
+    Flight flights[10];
+    int n_flights;
+} TestCase;
+
+TestCase test_cases[25];
+int n_test_cases = 0;
+
+/* Parse test cases from testcases.txt */
+void parse_testcases()
+{
+    FILE *f = fopen("testcases.txt", "r");
+    if (!f)
+    {
+        fprintf(stderr, "Cannot open testcases.txt\n");
+        exit(1);
+    }
+    char line[1024];
+    while (fgets(line, sizeof(line), f))
+    {
+        if (strstr(line, "TEST CASE"))
+        {
+            TestCase *tc = &test_cases[n_test_cases++];
+            tc->n_flights = 0;
+            // read until Expected
+            while (fgets(line, sizeof(line), f) && !strstr(line, "Expected:"))
+            {
+            }
+            if (strstr(line, "Expected:"))
+            {
+                sscanf(line, "Expected: %[^\n]", tc->expected);
+            }
+            // skip the ===== line
+            fgets(line, sizeof(line), f);
+            // then read flight lines until =====
+            while (fgets(line, sizeof(line), f) && !strstr(line, "====="))
+            {
+                if (strchr(line, ','))
+                {
+                    Flight f;
+                    sscanf(line, "%lf, %lf, %lf, %lf, %lf, %lf, %lf", &f.lat, &f.lon, &f.alt_m, &f.speed_m_s, &f.heading_deg, &f.vertical_rate_m_s, &f.timestamp_s);
+                    tc->flights[tc->n_flights++] = f;
+                }
+            }
+        }
+    }
+    fclose(f);
+}
+
 int main(void)
 {
-    /*
-        Example usage of the Calculation "class" with sample flight data.
-        Equivalent to the Python __main__ block.
-    */
+    parse_testcases();
 
-    /* Use test data from TestData.txt */
-    int n_flights = 10;
-    Flight *flights = worst_case; /* or best_case for no conflicts */
-
-    for (int iter = 0; iter < 10; iter++)
+    for (int i = 0; i < n_test_cases; i++)
     {
-        struct timeval start_total, end_total;
-        gettimeofday(&start_total, NULL);
-
-        /* expose flights to consumers/output as indices to avoid copies */
-        g_flights = flights;
-        g_n_flights = n_flights;
+        TestCase *tc = &test_cases[i];
+        if (i == 0)
+        {
+            printf("Expected: '%s'\n", tc->expected);
+            printf("n_flights: %d\n", tc->n_flights);
+        }
+        g_flights = tc->flights;
+        g_n_flights = tc->n_flights;
+        atomic_store(&conflict_detected, false);
 
         /* spawn threads */
         pthread_t prod_th;
         pthread_t consumer_ths[2];
 
         ProducerArgs pargs;
-        pargs.flights = flights;
-        pargs.n = n_flights;
+        pargs.flights = tc->flights;
+        pargs.n = tc->n_flights;
         pargs.proximity_thresh_m = 1e9; /* large proximity check */
 
         /* start producer */
@@ -590,11 +637,11 @@ int main(void)
         }
 
         /* start consumers */
-        for (int i = 0; i < 2; ++i)
+        for (int j = 0; j < 2; ++j)
         {
-            if (pthread_create(&consumer_ths[i], NULL, consumer_thread, NULL) != 0)
+            if (pthread_create(&consumer_ths[j], NULL, consumer_thread, NULL) != 0)
             {
-                fprintf(stderr, "Failed to create consumer thread %d\n", i);
+                fprintf(stderr, "Failed to create consumer thread %d\n", j);
                 return 1;
             }
         }
@@ -602,16 +649,16 @@ int main(void)
         /* wait for producer */
         pthread_join(prod_th, NULL);
 
-        /* wait for consumers to finish (they exit when producer_done and queue empty) */
-        for (int i = 0; i < 2; ++i)
-            pthread_join(consumer_ths[i], NULL);
+        /* wait for consumers to finish */
+        for (int j = 0; j < 2; ++j)
+            pthread_join(consumer_ths[j], NULL);
 
-        gettimeofday(&end_total, NULL);
-        double elapsed = (end_total.tv_sec - start_total.tv_sec) + (end_total.tv_usec - start_total.tv_usec) / 1000000.0;
-        int pairs_proc = atomic_load(&pairs_processed);
-        printf("Iteration %d: %.6f seconds (%d pairs processed)\n", iter + 1, elapsed, pairs_proc);
-        
-        /* Reset atomic counters for next iteration */
+        /* check result */
+        bool detected = atomic_load(&conflict_detected);
+        bool expected_conflict = (strstr(tc->expected, "NO CONFLICT") == NULL);
+        printf("Test Case %d: %s\n", i + 1, (detected == expected_conflict) ? "PASS" : "FAIL");
+
+        /* Reset atomic counters for next test case */
         atomic_store_explicit(&producer_done, false, memory_order_release);
         atomic_store(&heap_size, 0);
         atomic_store(&pairs_processed, 0);
