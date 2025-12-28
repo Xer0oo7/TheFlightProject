@@ -18,26 +18,26 @@
 
 ---
 
-## 🎯 Overview
+##  Overview
 
 The **Flight Conflict Detection Engine** is a high-performance, real-time aircraft collision avoidance system that detects potential conflicts between aircraft using geometric trajectory analysis. The project currently implements a deterministic computational engine in both C and Python, with plans to integrate machine learning capabilities for enhanced prediction and anomaly detection.
 
 ### Key Features
-- ⚡ **Ultra-Low Latency**: C implementation with multi-threaded processing
-- 🎯 **Precise Detection**: Uses Time to Closest Point of Approach (TCPA) algorithm
-- 🌍 **Geographic Accuracy**: East-North-Up (ENU) coordinate system with equirectangular projection
-- 📊 **Benchmarking Tools**: Comprehensive performance analysis and visualization
-- 🔬 **Extensive Testing**: Multiple test cases covering various conflict scenarios
+-  **Ultra-Low Latency**: C implementation with multi-threaded processing
+-  **Precise Detection**: Uses Time to Closest Point of Approach (TCPA) algorithm
+-  **Geographic Accuracy**: East-North-Up (ENU) coordinate system with equirectangular projection
+-  **Benchmarking Tools**: Comprehensive performance analysis and visualization
+-  **Extensive Testing**: Multiple test cases covering various conflict scenarios
 
 ---
 
-## 🚀 Project Status
+##  Project Status
 
 **Current Phase**: Core Engine Development (Completed)
 
 The project has successfully implemented a fully functional conflict detection engine with the following capabilities:
 
-✅ **Completed**:
+ **Completed**:
 - Core geometric conflict detection algorithm
 - C implementation with priority queue and multi-threading
 - Python reference implementation for validation
@@ -45,12 +45,12 @@ The project has successfully implemented a fully functional conflict detection e
 - Performance benchmarking framework
 - Real-time conflict alerting system
 
-🔄 **In Progress**:
+ **In Progress**:
 - Documentation and architecture refinement
 - Optimization of priority queue algorithms
 - Extended test coverage
 
-📋 **Planned** (See [Future Roadmap](#future-roadmap-machine-learning-integration)):
+ **Planned** (See [Future Roadmap](#future-roadmap-machine-learning-integration)):
 - Machine learning prediction layer
 - Historical data integration
 - Advanced anomaly detection
@@ -58,7 +58,7 @@ The project has successfully implemented a fully functional conflict detection e
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ### System Overview
 
@@ -129,7 +129,7 @@ The engine uses an **East-North-Up (ENU)** local tangent plane coordinate system
 
 ---
 
-## 🔧 Core Components
+##  Core Components
 
 ### 1. **test_engine.c** - High-Performance C Implementation
 
@@ -190,18 +190,18 @@ python benchmark.py --exe test_engine.exe --runs 100 --timeout 30
 ### 4. **testcases.txt** - Comprehensive Test Suite
 
 **Test Scenarios**:
-1. ✈️ **Head-on Collision**: Direct approach at same altitude
-2. ⊥ **Perpendicular Intersection**: 90° crossing paths
-3. 🔼 **Vertical Separation**: Safe altitude difference
-4. 🔺 **Converging with Climb**: Marginal vertical separation
-5. 🏃 **Overtaking**: Faster aircraft catching slower one
-6. 🔄 **Parallel Flight**: Same direction, different speeds
-7. 📐 **Oblique Approach**: Various angles of approach
-8. 🌐 **Multiple Scenarios**: Edge cases and stress tests
+1.  **Head-on Collision**: Direct approach at same altitude
+2.  **Perpendicular Intersection**: 90° crossing paths
+3.  **Vertical Separation**: Safe altitude difference
+4.  **Converging with Climb**: Marginal vertical separation
+5.  **Overtaking**: Faster aircraft catching slower one
+6.  **Parallel Flight**: Same direction, different speeds
+7.  **Oblique Approach**: Various angles of approach
+8.  **Multiple Scenarios**: Edge cases and stress tests
 
 ---
 
-## 📐 Mathematical Foundation
+##  Mathematical Foundation
 
 ### 1. **Coordinate Transformation (Geographic → ENU)**
 
@@ -267,7 +267,7 @@ Vertical separation = |P₂.z - P₁.z|
 
 ---
 
-## ⚡ Performance Characteristics
+##  Performance Characteristics
 
 ### Benchmarking Results
 
@@ -290,13 +290,13 @@ Vertical separation = |P₂.z - P₁.z|
 ### Scalability
 
 The current engine can handle:
-- ✅ **100+ aircraft**: Real-time monitoring
-- ✅ **10,000+ pairs**: Batch analysis
-- ✅ **Microsecond latency**: Per-pair computation
+-  **100+ aircraft**: Real-time monitoring
+-  **10,000+ pairs**: Batch analysis
+-  **Microsecond latency**: Per-pair computation
 
 ---
 
-## 🤖 Future Roadmap: Machine Learning Integration
+##  Future Roadmap: Machine Learning Integration
 
 ### Vision: Intelligent Flight Safety Prediction
 
@@ -591,7 +591,7 @@ def explain_conflict_prediction(model, features):
 
 ---
 
-## 🔨 Installation & Usage
+##  Installation & Usage
 
 ### Prerequisites
 ```bash
@@ -655,7 +655,7 @@ python benchmark.py --exe test_engine.exe --runs 50
 
 ---
 
-## 📊 Test Cases
+##  Test Cases
 
 The system includes 10+ carefully designed test scenarios:
 
@@ -674,7 +674,7 @@ Each test case is designed to validate specific aspects of the detection algorit
 
 ---
 
-## 🤝 Contributing
+##  Contributing
 
 We welcome contributions in the following areas:
 
@@ -708,7 +708,7 @@ git push origin feature/ml-trajectory-prediction
 
 ---
 
-## 📚 References
+##  References
 
 ### Academic Papers
 1. Kuchar, J.K., Yang, L.C. (2000). "A review of conflict detection and resolution modeling methods." *IEEE Transactions on Intelligent Transportation Systems*
@@ -727,13 +727,13 @@ git push origin feature/ml-trajectory-prediction
 
 ---
 
-## 📄 License
+##  License
 
 This project is licensed under the MIT License - see LICENSE file for details.
 
 ---
 
-## 👥 Authors & Acknowledgments
+##  Authors & Acknowledgments
 
 **Current Contributors**:
 - Core Engine Development Team
@@ -745,16 +745,8 @@ This project is licensed under the MIT License - see LICENSE file for details.
 
 ---
 
-## 📞 Contact
 
-For questions, suggestions, or collaboration opportunities:
-- 📧 Email: [project-email@example.com]
-- 🐛 Issues: GitHub Issues page
-- 💬 Discussions: GitHub Discussions
-
----
-
-## 🎓 Citation
+##  Citation
 
 If you use this project in academic research, please cite:
 
