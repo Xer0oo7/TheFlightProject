@@ -1,7 +1,6 @@
 # Flight Conflict Detection Engine
 
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)]()
-[![License](https://img.shields.io/badge/license-MIT-blue)]()
 [![Language](https://img.shields.io/badge/language-C%20%7C%20Python-orange)]()
 
 ## 📋 Table of Contents
