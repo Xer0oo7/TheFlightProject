@@ -801,6 +801,18 @@ body {
   animation: loading-fade 1.5s ease-in-out infinite;
 }
 
+.loading-subtext {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.error-screen .loading-text {
+  color: var(--alert-critical);
+}
+
 @keyframes loading-fade {
   0%, 100% { opacity: 0.4; }
   50% { opacity: 1; }

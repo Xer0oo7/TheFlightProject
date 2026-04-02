@@ -30,7 +30,7 @@ export default function RadarDisplay({ flights, conflicts, selectedFlight, onSel
   const sweepAngle = useRef(0)
   const trailsRef = useRef({})
   const smoothPositions = useRef({}) // interpolated positions
-  const lastFrameTime = useRef(performance.now())
+  const lastFrameTime = useRef(0)
   const [canvasSize, setCanvasSize] = useState(600)
   const [rangeNM, setRangeNM] = useState(30)
   const [showLabels, setShowLabels] = useState(true)
@@ -77,7 +77,7 @@ export default function RadarDisplay({ flights, conflicts, selectedFlight, onSel
     let closest = null
     let closestDist = 25 * dpr
 
-    Object.entries(flights).forEach(([callsign, f]) => {
+    Object.entries(flights).forEach(([callsign]) => {
       const sp = smoothPositions.current[callsign]
       if (!sp) return
       const pos = enuToCanvas(sp.x, sp.y)
@@ -123,7 +123,9 @@ export default function RadarDisplay({ flights, conflicts, selectedFlight, onSel
     const maxR = canvasSize / 2 - 50
 
     function draw(timestamp) {
-      const dt = Math.min((timestamp - lastFrameTime.current) / 1000, 0.1)
+      const dt = lastFrameTime.current === 0
+        ? 0
+        : Math.min((timestamp - lastFrameTime.current) / 1000, 0.1)
       lastFrameTime.current = timestamp
 
       // ─── Smooth position interpolation ────────────────────────────
@@ -336,7 +338,7 @@ export default function RadarDisplay({ flights, conflicts, selectedFlight, onSel
       })
 
       // ─── Aircraft blips ───────────────────────────────────────────
-      Object.entries(flights).forEach(([callsign, f]) => {
+      Object.entries(flights).forEach(([callsign]) => {
         const sp = smoothPositions.current[callsign]
         if (!sp) return
 

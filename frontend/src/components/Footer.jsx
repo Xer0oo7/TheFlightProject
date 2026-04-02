@@ -1,8 +1,11 @@
 export default function Footer({ connected, error, paused, timestamp, flightCount }) {
   const now = new Date()
   const utcStr = now.toISOString().replace('T', ' ').substring(0, 19) + ' UTC'
+  const simulationTime = typeof timestamp === 'number'
+    ? `${timestamp.toFixed(2)} s`
+    : timestamp || '—'
 
-  let statusText = 'LIVE'
+  let statusText = connected ? 'LIVE' : 'CONNECTING'
   let statusClass = ''
   if (error) {
     statusText = 'DISCONNECTED'
@@ -24,6 +27,7 @@ export default function Footer({ connected, error, paused, timestamp, flightCoun
       </div>
       <div className="footer-right">
         <span>Tracking: {flightCount} aircraft</span>
+        <span>Sim: {simulationTime}</span>
         <span>{utcStr}</span>
       </div>
     </footer>

@@ -69,6 +69,21 @@ DEPARTURE_ROUTES = {
 _used_callsigns = set()
 
 
+def _json_safe(value):
+    """Recursively convert NumPy values into JSON-serializable primitives."""
+    if isinstance(value, dict):
+        return {str(key): _json_safe(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_json_safe(item) for item in value]
+    if isinstance(value, tuple):
+        return [_json_safe(item) for item in value]
+    if isinstance(value, np.ndarray):
+        return [_json_safe(item) for item in value.tolist()]
+    if isinstance(value, np.generic):
+        return value.item()
+    return value
+
+
 def generate_callsign(airline_code=None):
     global _used_callsigns
     if airline_code is None:
@@ -555,7 +570,7 @@ class SimulationManager:
 
         conflicts.sort(key=lambda c: c["tcpa_sec"])
 
-        return {
+        return _json_safe({
             "timestamp": round(current_time, 2),
             "flights": projected_flights,
             "conflicts": conflicts,
@@ -563,7 +578,7 @@ class SimulationManager:
             "conflict_count": len(conflicts),
             "paused": self.paused,
             "speed": self.speed_multiplier,
-        }
+        })
 
     def set_speed(self, multiplier):
         if not self.paused:
