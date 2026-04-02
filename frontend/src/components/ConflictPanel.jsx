@@ -1,16 +1,29 @@
+const PHASE_LABELS = {
+  APPROACH: 'ARRIVAL',
+  DEPARTURE: 'DEPARTURE',
+  OVERFLIGHT: 'OVERFLIGHT',
+  GO_AROUND: 'GO-AROUND',
+}
+
+const PHASE_SHORT = {
+  APPROACH: 'ARR',
+  DEPARTURE: 'DEP',
+  OVERFLIGHT: 'OVR',
+  GO_AROUND: 'G/A',
+}
+
 export default function ConflictPanel({
   conflicts,
   flights,
   selectedFlight,
   onSelectFlight,
 }) {
-  // Find selected flight details
   const selectedData = selectedFlight ? flights[selectedFlight] : null
 
   return (
     <aside className="right-panel" id="conflict-panel">
       <div className="panel-title">
-        Conflict Alerts <span>{conflicts.length}</span>
+        Conflict Alerts <span className={conflicts.length > 0 ? 'alert-count' : ''}>{conflicts.length}</span>
       </div>
 
       <div className="conflict-list">
@@ -22,6 +35,9 @@ export default function ConflictPanel({
         ) : (
           conflicts.map((c, idx) => {
             const severityClass = c.severity || 'caution'
+            const phaseA = PHASE_SHORT[c.phase_a] || c.phase_a
+            const phaseB = PHASE_SHORT[c.phase_b] || c.phase_b
+
             return (
               <div
                 key={`${c.flight_a}-${c.flight_b}-${idx}`}
@@ -35,9 +51,15 @@ export default function ConflictPanel({
                 </div>
 
                 <div className="conflict-pair">
-                  {c.flight_a}
+                  <span className="conflict-flight-tag">
+                    <span className={`phase-tag phase-${phaseA?.toLowerCase()}`}>{phaseA}</span>
+                    {c.flight_a}
+                  </span>
                   <span className="vs">vs</span>
-                  {c.flight_b}
+                  <span className="conflict-flight-tag">
+                    <span className={`phase-tag phase-${phaseB?.toLowerCase()}`}>{phaseB}</span>
+                    {c.flight_b}
+                  </span>
                 </div>
 
                 <div className="conflict-details">
@@ -58,7 +80,7 @@ export default function ConflictPanel({
                   <div className="conflict-detail-item">
                     <span className="conflict-detail-label">V-SEP</span>
                     <span className="conflict-detail-value">
-                      {c.vert_dist_m.toFixed(0)} m / {(c.vert_dist_m * 3.28084).toFixed(0)} ft
+                      {(c.vert_dist_m * 3.28084).toFixed(0)} ft
                     </span>
                   </div>
                   <div className="conflict-detail-item">
@@ -74,12 +96,23 @@ export default function ConflictPanel({
         )}
       </div>
 
-      {/* Selected flight detail panel */}
+      {/* Selected flight detail */}
       {selectedData && (
         <div className="flight-detail-panel" id="flight-detail">
           <div className="detail-header">
             <div className="detail-callsign">{selectedFlight}</div>
             <div className="detail-type">{selectedData.aircraft_type}</div>
+          </div>
+          <div className="detail-airline">{selectedData.airline}</div>
+          <div className="detail-route">
+            <span className={`phase-badge phase-${selectedData.phase === 'APPROACH' ? 'arr' : selectedData.phase === 'DEPARTURE' ? 'dep' : selectedData.phase === 'GO_AROUND' ? 'ga' : 'ovr'}`}>
+              {PHASE_LABELS[selectedData.phase] || selectedData.phase}
+            </span>
+            {selectedData.origin && selectedData.destination && (
+              <span className="detail-route-text">
+                {selectedData.origin} → {selectedData.destination}
+              </span>
+            )}
           </div>
           <div className="detail-grid">
             <div className="detail-item">
@@ -104,12 +137,12 @@ export default function ConflictPanel({
               </span>
             </div>
             <div className="detail-item">
-              <span className="detail-label">Latitude</span>
-              <span className="detail-value">{selectedData.current_lat.toFixed(4)}°</span>
+              <span className="detail-label">Fix</span>
+              <span className="detail-value">{selectedData.route_fix}</span>
             </div>
             <div className="detail-item">
-              <span className="detail-label">Longitude</span>
-              <span className="detail-value">{selectedData.current_lon.toFixed(4)}°</span>
+              <span className="detail-label">Squawk</span>
+              <span className="detail-value">{selectedData.squawk}</span>
             </div>
           </div>
         </div>
