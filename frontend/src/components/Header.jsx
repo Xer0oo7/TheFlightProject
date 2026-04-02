@@ -1,3 +1,5 @@
+import { useState, useRef, useCallback, useEffect } from 'react'
+
 export default function Header({
   flightCount,
   conflictCount,
@@ -7,6 +9,28 @@ export default function Header({
   onSpeedChange,
   onReset,
 }) {
+  // Debounced speed slider — only fires API call on mouseup or after 300ms idle
+  const [localSpeed, setLocalSpeed] = useState(speed)
+  const debounceRef = useRef(null)
+
+  useEffect(() => {
+    setLocalSpeed(speed)
+  }, [speed])
+
+  const handleSpeedInput = useCallback((e) => {
+    const val = parseFloat(e.target.value)
+    setLocalSpeed(val)
+    clearTimeout(debounceRef.current)
+    debounceRef.current = setTimeout(() => {
+      onSpeedChange(val)
+    }, 200)
+  }, [onSpeedChange])
+
+  const handleSpeedCommit = useCallback(() => {
+    clearTimeout(debounceRef.current)
+    onSpeedChange(localSpeed)
+  }, [localSpeed, onSpeedChange])
+
   return (
     <header className="header" id="main-header">
       <div className="header-brand">
@@ -31,7 +55,7 @@ export default function Header({
         </div>
         <div className="stat-item">
           <div className={`stat-dot ${conflictCount > 0 ? 'active' : ''}`}
-               style={conflictCount > 0 ? { background: '#ff2d2d', boxShadow: '0 0 6px #ff2d2d' } : {}} />
+               style={conflictCount > 0 ? { background: '#ff2d2d', boxShadow: '0 0 8px #ff2d2d' } : {}} />
           <span className="stat-label">Conflicts</span>
           <span className={`stat-value ${conflictCount > 0 ? 'critical' : ''}`}>
             {conflictCount}
@@ -41,17 +65,19 @@ export default function Header({
 
       <div className="header-controls">
         <div className="speed-control">
-          <span>Speed</span>
+          <span>Sim Speed</span>
           <input
             id="speed-slider"
             type="range"
             min="0.1"
             max="5"
             step="0.1"
-            value={speed}
-            onChange={e => onSpeedChange(parseFloat(e.target.value))}
+            value={localSpeed}
+            onInput={handleSpeedInput}
+            onMouseUp={handleSpeedCommit}
+            onTouchEnd={handleSpeedCommit}
           />
-          <span className="speed-value">{speed.toFixed(1)}x</span>
+          <span className="speed-value">{localSpeed.toFixed(1)}x</span>
         </div>
 
         <button

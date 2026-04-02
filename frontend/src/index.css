@@ -74,10 +74,12 @@ html, body, #root {
 
 body {
   font-family: var(--font-mono);
+  font-feature-settings: 'tnum' 1, 'cv01' 1;
   background: var(--bg-primary);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 /* ─── Scrollbar ──────────────────────────────────────────────────────────── */
@@ -185,9 +187,11 @@ body {
 
 .stat-value {
   color: var(--text-bright);
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 13px;
   min-width: 24px;
   text-align: right;
+  font-feature-settings: 'tnum' 1;
 }
 
 .stat-value.critical {
@@ -343,8 +347,12 @@ body {
   padding: var(--gap-md);
   margin-bottom: var(--gap-sm);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: all 200ms ease, transform 200ms ease, box-shadow 300ms ease;
   position: relative;
+}
+
+.flight-card:active {
+  transform: scale(0.98);
 }
 
 .flight-card:hover {
@@ -796,4 +804,96 @@ body {
 @keyframes loading-fade {
   0%, 100% { opacity: 0.4; }
   50% { opacity: 1; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RADAR CONTROLS (Range, Labels, Vectors toggles)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.radar-controls {
+  position: absolute;
+  bottom: 36px;
+  right: var(--gap-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  z-index: 5;
+}
+
+.radar-ctrl-group {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+}
+
+.radar-ctrl-label {
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.radar-ctrl-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 80px;
+  height: 3px;
+  background: rgba(0, 255, 65, 0.12);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.radar-ctrl-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--radar-green-dim);
+  border: 2px solid var(--radar-green);
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--radar-green-glow);
+  transition: box-shadow var(--transition-fast);
+}
+
+.radar-ctrl-slider::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 16px var(--radar-green-glow), 0 0 24px rgba(0,255,65,0.1);
+}
+
+.radar-ctrl-value {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-bright);
+  min-width: 42px;
+  text-align: center;
+  font-feature-settings: 'tnum' 1;
+}
+
+.radar-ctrl-toggle {
+  background: rgba(0, 255, 65, 0.03);
+  border: 1px solid rgba(0, 255, 65, 0.12);
+  color: var(--text-dim);
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border-radius: 2px;
+}
+
+.radar-ctrl-toggle:hover {
+  background: rgba(0, 255, 65, 0.06);
+  border-color: rgba(0, 255, 65, 0.25);
+  color: var(--text-secondary);
+}
+
+.radar-ctrl-toggle.active {
+  background: rgba(0, 255, 65, 0.1);
+  border-color: var(--radar-green);
+  color: var(--radar-green);
+  box-shadow: 0 0 8px var(--radar-green-ghost);
 }
